@@ -317,8 +317,6 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
       scene.add(new T.AmbientLight(0xffffff, .78));
       var sun = new T.DirectionalLight(0xffffff, .35); sun.position.set(-20, 40, 20); scene.add(sun);
       var weeks = DAYS[DAYS.length - 1].w + 1, cx = (weeks - 1) / 2, cz = 3, UNIT = Math.min(.55, 7 / MAX);
-      // Paper ground with a faint grid
-      var grid = new T.GridHelper(80, 80, 0xd9d1bb, 0xe6dfcc); grid.position.y = -.01; scene.add(grid);
       // Cream blocks (faces) and inked outlines (edges), built as two merged meshes
       var n = DAYS.length, heights = DAYS.map(function (o) { return .08 + o.count * UNIT; });
       var faceGeo = new T.BoxGeometry(.86, 1, .86); faceGeo.translate(0, .5, 0);
