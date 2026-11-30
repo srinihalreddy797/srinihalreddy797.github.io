@@ -208,12 +208,14 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 .gh3d-close{width:44px;height:44px;border-radius:50%;border:1px solid #141413;background:#f6f2e6;color:#141413;font-size:20px;line-height:1;cursor:pointer}
 .gh3d-close:hover{background:#141413;color:#f6f2e6}
 .gh3d-close:focus-visible{outline:2px solid #2f9a57;outline-offset:3px}
-.gh3d-stage{flex:1;min-height:0;position:relative;cursor:grab;touch-action:none}
-.gh3d-stage:active{cursor:grabbing}
-.gh3d-stage canvas{display:block;width:100%!important;height:100%!important}
+.gh3d-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));overflow:auto}
+.gh3d-stage svg{display:block;width:100%;max-width:1200px;max-height:100%;height:auto}
+.gh3d .bar{transform-box:fill-box;transform-origin:50% 100%}
+.gh3d.open .bar{animation:ghArrive .75s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(.25s + var(--w) * 26ms)}
+@keyframes ghArrive{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
 .gh3d-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#5c5b56;padding:0 max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(20px,env(safe-area-inset-left,0px))}
 .gh3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#5c5b56}
-@media (prefers-reduced-motion:reduce){.gh3d{transition:none}}
+@media (prefers-reduced-motion:reduce){.gh3d{transition:none}.gh3d.open .bar{animation:none}}
 </style>
 <div class="gh-graph" id="gh-graph" hidden>
 <span class="gh-graph-label">GitHub activity <span class="gh-live"><span class="gh-dot" aria-hidden="true"></span>Live · updated just now</span></span>
@@ -266,116 +268,44 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     document.getElementById('gh-3d-btn').addEventListener('click', open3D);
   }
 
-  function loadThree(cb) {
-    if (window.THREE) return cb();
-    var sc = document.createElement('script');
-    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-    sc.onload = function () { cb(); };
-    sc.onerror = function () { cb(new Error('3D library unavailable')); };
-    document.head.appendChild(sc);
+  function skylineSVG() {
+    var weeks = DAYS[DAYS.length - 1].w + 1, TW = 13, TH = 6.5, UNIT = Math.min(4.2, 56 / MAX), OX = 7 * TW / 2 + 10, OY = 74, ink = '#2a2824';
+    var svg = el('svg', { viewBox: '0 0 ' + ((weeks + 7) * TW / 2 + 30) + ' ' + (OY + (weeks + 7) * TH / 2 + 22), role: 'img', 'aria-label': 'My GitHub contributions over the last year as a skyline: each block is one day, taller blocks are busier days' });
+    DAYS.slice().sort(function (a, b) { return (a.w + a.d) - (b.w + b.d) || a.w - b.w; }).forEach(function (o) {
+      var x = OX + (o.w - o.d) * TW / 2, y = OY + (o.w + o.d) * TH / 2, h = 2 + o.count * UNIT;
+      var g = el('g', { class: 'bar' }); g.style.setProperty('--w', o.w);
+      g.appendChild(el('polygon', { points: [x - TW / 2, y - h + TH / 2, x, y - h + TH, x, y + TH, x - TW / 2, y + TH / 2].join(' '), fill: '#e9e3d2', stroke: ink, 'stroke-width': .45 }));
+      g.appendChild(el('polygon', { points: [x + TW / 2, y - h + TH / 2, x, y - h + TH, x, y + TH, x + TW / 2, y + TH / 2].join(' '), fill: '#f1ecdf', stroke: ink, 'stroke-width': .45 }));
+      g.appendChild(el('polygon', { points: [x, y - h, x + TW / 2, y - h + TH / 2, x, y - h + TH, x - TW / 2, y - h + TH / 2].join(' '), fill: '#fbf8ef', stroke: ink, 'stroke-width': .45 }));
+      if (o.count >= MAX * .5) for (var hy = 4; hy < h - 2; hy += 3.2) g.appendChild(el('line', { x1: x - TW / 2 + 1, y1: y - h + TH / 2 + hy + 1, x2: x - 1, y2: y - h + TH / 2 + hy + TH / 2, stroke: ink, 'stroke-width': .25, opacity: .5 }));
+      svg.appendChild(g);
+    });
+    return svg;
   }
 
   function open3D() {
     if (!DAYS) return;
     var opener = document.activeElement;
     var ov = document.createElement('div');
-    ov.className = 'gh3d'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'My GitHub contributions in 3D');
-    ov.innerHTML = '<div class="gh3d-head"><div class="gh3d-title"><span>GitHub activity · last 12 months</span><b>' + TOTAL + ' contributions</b></div><button type="button" class="gh3d-close" aria-label="Close 3D view">✕</button></div>' +
-      '<div class="gh3d-stage"><div class="gh3d-msg">Drawing your year…</div></div>' +
-      '<div class="gh3d-foot"><span>Each block is one day. Taller blocks are busier days.</span><span>Drag to turn and tilt · Scroll or pinch to zoom · Esc to close</span></div>';
+    ov.className = 'gh3d'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'My GitHub contributions as a skyline');
+    ov.innerHTML = '<div class="gh3d-head"><div class="gh3d-title"><span>GitHub activity · last 12 months</span><b>' + TOTAL + ' contributions</b></div><button type="button" class="gh3d-close" aria-label="Close skyline view">✕</button></div>' +
+      '<div class="gh3d-stage"></div>' +
+      '<div class="gh3d-foot"><span>Each block is one day. Taller blocks are busier days.</span><span>Esc to close</span></div>';
+    ov.querySelector('.gh3d-stage').appendChild(skylineSVG());
     document.body.appendChild(ov);
     var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
-    requestAnimationFrame(function () { ov.classList.add('open'); });
-    var closeBtn = ov.querySelector('.gh3d-close'), stage = ov.querySelector('.gh3d-stage'), msg = ov.querySelector('.gh3d-msg');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('open'); }); });
+    var closeBtn = ov.querySelector('.gh3d-close');
     closeBtn.focus();
-    var running = true, raf = 0, renderer = null;
     function close() {
-      running = false; cancelAnimationFrame(raf);
       document.removeEventListener('keydown', onKey);
-      if (renderer) { renderer.dispose(); }
       document.documentElement.style.overflow = prevOverflow;
-      ov.classList.remove('open');
+      ov.style.opacity = '0';
       setTimeout(function () { ov.remove(); if (opener && opener.focus) opener.focus(); }, reduced ? 0 : 400);
     }
     function onKey(e) { if (e.key === 'Escape') close(); if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); } }
     document.addEventListener('keydown', onKey);
     closeBtn.addEventListener('click', close);
-
-    loadThree(function (err) {
-      if (!running) return;
-      if (err || !window.THREE) { msg.textContent = 'The 3D view could not load right now. Please try again later.'; return; }
-      var T = window.THREE;
-      try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); }
-      catch (e) { msg.textContent = 'Your browser cannot show the 3D view.'; return; }
-      msg.remove();
-      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-      stage.appendChild(renderer.domElement);
-      var scene = new T.Scene();
-      var cam = new T.PerspectiveCamera(30, 1, .1, 400);
-      function resize() { var w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
-      resize(); window.addEventListener('resize', resize);
-      scene.add(new T.AmbientLight(0xffffff, .78));
-      var sun = new T.DirectionalLight(0xffffff, .35); sun.position.set(-20, 40, 20); scene.add(sun);
-      var weeks = DAYS[DAYS.length - 1].w + 1, cx = (weeks - 1) / 2, cz = 3, UNIT = Math.min(.55, 7 / MAX);
-      // Cream blocks (faces) and inked outlines (edges), built as two merged meshes
-      var n = DAYS.length, heights = DAYS.map(function (o) { return .08 + o.count * UNIT; });
-      var faceGeo = new T.BoxGeometry(.86, 1, .86); faceGeo.translate(0, .5, 0);
-      var faces = new T.InstancedMesh(faceGeo, new T.MeshLambertMaterial({ color: 0xfbf8ef }), n);
-      scene.add(faces);
-      var E = [[0,0,0,1,0,0],[1,0,0,1,0,1],[1,0,1,0,0,1],[0,0,1,0,0,0],[0,1,0,1,1,0],[1,1,0,1,1,1],[1,1,1,0,1,1],[0,1,1,0,1,0],[0,0,0,0,1,0],[1,0,0,1,1,0],[1,0,1,1,1,1],[0,0,1,0,1,1]];
-      var linePos = new Float32Array(n * 12 * 6);
-      var lineGeo = new T.BufferGeometry(); lineGeo.setAttribute('position', new T.BufferAttribute(linePos, 3));
-      var lines = new T.LineSegments(lineGeo, new T.LineBasicMaterial({ color: 0x2a2824 })); scene.add(lines);
-      var hatchPos = [], dummy = new T.Object3D();
-      DAYS.forEach(function (o, k) { // hatching on the busiest days' sides, like an architect's shading
-        if (o.count < MAX * .5) return;
-        var x = o.w - cx - .43, z = o.d - cz + .43, h = heights[k];
-        for (var y = .25; y < h - .1; y += .22) hatchPos.push(x, y, z, x + .5, y + .25, z);
-      });
-      var hatchGeo = new T.BufferGeometry(); hatchGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(hatchPos), 3));
-      var hatch = new T.LineSegments(hatchGeo, new T.LineBasicMaterial({ color: 0x2a2824, transparent: true, opacity: .35 }));
-      scene.add(hatch);
-      var t0 = 0, angle = -.6, tilt = .62, zoom = 1, drag = null, pinch = null, pointers = {};
-      function place(t) {
-        var j = 0;
-        DAYS.forEach(function (o, k) {
-          var p = reduced ? 1 : Math.max(0, Math.min(1, (t - o.w * 18) / 650)), e = 1 - Math.pow(1 - p, 3), h = Math.max(.001, heights[k] * e);
-          var x = o.w - cx - .43, z = o.d - cz - .43;
-          dummy.position.set(o.w - cx, 0, o.d - cz); dummy.scale.set(1, h, 1); dummy.updateMatrix(); faces.setMatrixAt(k, dummy.matrix);
-          for (var q = 0; q < 12; q++) { var s2 = E[q];
-            linePos[j++] = x + s2[0] * .86; linePos[j++] = s2[1] * h; linePos[j++] = z + s2[2] * .86;
-            linePos[j++] = x + s2[3] * .86; linePos[j++] = s2[4] * h; linePos[j++] = z + s2[5] * .86; }
-        });
-        faces.instanceMatrix.needsUpdate = true; lineGeo.attributes.position.needsUpdate = true;
-        hatch.visible = reduced || t > weeks * 18 + 650;
-      }
-      function frame(now) {
-        if (!running) return;
-        if (!t0) t0 = now;
-        place(now - t0);
-        var dist = Math.max(66, 58 / Math.min(1, cam.aspect)) * zoom, flat = Math.cos(Math.atan(tilt));
-        cam.position.set(Math.sin(angle) * dist * flat, dist * Math.sin(Math.atan(tilt)), Math.cos(angle) * dist * flat); cam.lookAt(0, 1.2, 0);
-        renderer.render(scene, cam);
-        raf = requestAnimationFrame(frame);
-      }
-      stage.addEventListener('pointerdown', function (e) {
-        pointers[e.pointerId] = { x: e.clientX, y: e.clientY }; stage.setPointerCapture(e.pointerId);
-        var ids = Object.keys(pointers);
-        if (ids.length === 2) { var a = pointers[ids[0]], b = pointers[ids[1]]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom }; drag = null; }
-        else drag = { x: e.clientX, y: e.clientY, a: angle, t: tilt };
-      });
-      stage.addEventListener('pointermove', function (e) {
-        if (!pointers[e.pointerId]) return;
-        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-        var ids = Object.keys(pointers);
-        if (pinch && ids.length === 2) { var a = pointers[ids[0]], b = pointers[ids[1]]; zoom = Math.max(.45, Math.min(1.8, pinch.z * pinch.d / Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)))); return; }
-        if (drag) { angle = drag.a - (e.clientX - drag.x) * .008; tilt = Math.max(.15, Math.min(2.4, drag.t + (e.clientY - drag.y) * .006)); }
-      });
-      function up(e) { delete pointers[e.pointerId]; if (Object.keys(pointers).length < 2) pinch = null; if (!Object.keys(pointers).length) drag = null; }
-      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-      stage.addEventListener('wheel', function (e) { e.preventDefault(); zoom = Math.max(.45, Math.min(1.8, zoom * (e.deltaY > 0 ? 1.08 : .92))); }, { passive: false });
-      raf = requestAnimationFrame(frame);
-    });
   }
 
   if (window.fetch) {
