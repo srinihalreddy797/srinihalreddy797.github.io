@@ -199,19 +199,19 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 .gh-3d-btn:hover{background:#141413;color:#FAF9F5}
 .gh-3d-btn:focus-visible{outline:2px solid #2f9a57;outline-offset:3px}
 .gh-3d-btn i{display:inline-block;width:12px;height:12px;border:1.5px solid currentColor;transform:rotate(45deg) skew(-12deg,-12deg);border-radius:2px}
-.gh3d{position:fixed;inset:0;z-index:200;background:#f6f2e6;background-image:linear-gradient(#e8e2d0 1px,transparent 1px),linear-gradient(90deg,#e8e2d0 1px,transparent 1px);background-size:26px 26px;display:flex;flex-direction:column;opacity:0;transition:opacity .45s ease}
+.gh3d{position:fixed;inset:0;z-index:200;background:#FAF9F5;display:flex;flex-direction:column;opacity:0;transition:opacity .45s ease}
 .gh3d.open{opacity:1}
 .gh3d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 20px) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
 .gh3d-title{display:flex;flex-direction:column;gap:4px}
 .gh3d-title span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5c5b56}
 .gh3d-title b{font-family:Newsreader,serif;font-weight:400;font-size:clamp(26px,4vw,40px);color:#141413}
-.gh3d-close{width:44px;height:44px;border-radius:50%;border:1px solid #141413;background:#f6f2e6;color:#141413;font-size:20px;line-height:1;cursor:pointer}
+.gh3d-close{width:44px;height:44px;border-radius:50%;border:1px solid #141413;background:#FAF9F5;color:#141413;font-size:20px;line-height:1;cursor:pointer}
 .gh3d-close:hover{background:#141413;color:#f6f2e6}
 .gh3d-close:focus-visible{outline:2px solid #2f9a57;outline-offset:3px}
 .gh3d-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));overflow:auto}
 .gh3d-stage svg{display:block;width:100%;max-width:1200px;max-height:100%;height:auto}
 .gh3d .bar{transform-box:fill-box;transform-origin:50% 100%}
-.gh3d.open .bar{animation:ghArrive .75s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(.25s + var(--w) * 30ms)}
+.gh3d.open .bar{animation:ghArrive .75s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(.25s + var(--w) * 26ms)}
 @keyframes ghArrive{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
 .gh3d-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#5c5b56;padding:0 max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(20px,env(safe-area-inset-left,0px))}
 .gh3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#5c5b56}
@@ -220,7 +220,7 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 <div class="gh-graph" id="gh-graph" hidden>
 <span class="gh-graph-label">GitHub activity <span class="gh-live"><span class="gh-dot" aria-hidden="true"></span>Live · updated just now</span></span>
 <div class="gh-graph-btn" id="gh-graph-btn"></div>
-<div class="gh-graph-foot"><span class="gh-day-info" id="gh-day-info" aria-live="polite">Click a square to see that day.</span><button type="button" class="gh-3d-btn" id="gh-3d-btn"><i aria-hidden="true"></i>View as skyline</button></div>
+<div class="gh-graph-foot"><span class="gh-day-info" id="gh-day-info" aria-live="polite">Click a square to see that day.</span><button type="button" class="gh-3d-btn" id="gh-3d-btn"><i aria-hidden="true"></i>View in 3D</button></div>
 </div>
 <figure id="gh-fallback" style="margin:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch" hidden>
 <img src="https://ghchart.rshah.org/2f9a57/srinihalreddy797" alt="GitHub contribution graph for the past year" loading="lazy" width="663" height="104" style="display:block;width:100%;min-width:560px;height:auto" onerror="this.parentNode.hidden=true">
@@ -269,28 +269,30 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
   }
 
   function skylineSVG() {
-    // A flat, front-on skyline: one building per week, as tall as that week's contributions.
-    var weeks = DAYS[DAYS.length - 1].w + 1, totals = [], starts = [];
-    DAYS.forEach(function (o) { totals[o.w] = (totals[o.w] || 0) + o.count; if (!starts[o.w]) starts[o.w] = o.date; });
-    var maxW = Math.max.apply(null, totals) || 1, BW = 16, GAP = 6, H = 280, base = H + 20, ink = '#2a2824';
-    var svg = el('svg', { viewBox: '0 0 ' + (weeks * (BW + GAP) + 20) + ' ' + (base + 34), role: 'img', 'aria-label': 'My GitHub contributions over the last year as a skyline: one building per week, taller buildings are busier weeks' });
-    svg.appendChild(el('line', { x1: 0, y1: base, x2: weeks * (BW + GAP) + 20, y2: base, stroke: ink, 'stroke-width': 1 }));
-    for (var w = 0; w < weeks; w++) {
-      var t = totals[w] || 0, h = 3 + (t / maxW) * H, x = 10 + w * (BW + GAP), y = base - h;
-      var g = el('g', { class: 'bar' }); g.style.setProperty('--w', w);
-      var title = el('title', {}); title.textContent = 'Week of ' + starts[w].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ': ' + t + ' contribution' + (t === 1 ? '' : 's'); g.appendChild(title);
-      g.appendChild(el('rect', { x: x, y: y, width: BW, height: h, fill: '#fbf8ef', stroke: ink, 'stroke-width': .9 }));
-      for (var wy = y + 6; wy < base - 6; wy += 9) for (var wx = 0; wx < 2; wx++) {
-        var lit = t && ((w * 7 + Math.round(wy) + wx * 3) % 5 !== 0);
-        g.appendChild(el('rect', { x: x + 3 + wx * 6, y: wy, width: 4, height: 4, fill: lit ? '#e9e3d2' : '#fbf8ef', stroke: ink, 'stroke-width': .35 }));
-      }
-      if (t >= maxW * .75) g.appendChild(el('line', { x1: x + BW / 2, y1: y, x2: x + BW / 2, y2: y - 12, stroke: ink, 'stroke-width': .9 }));
+    // Daylight glass city: translucent green towers on cream with soft ground shadows.
+    var weeks = DAYS[DAYS.length - 1].w + 1, TW = 13, TH = 6.5, UNIT = Math.min(4.2, 56 / MAX), OX = 7 * TW / 2 + 10, OY = 74;
+    var glass = ['#cfe9d6', '#a8dcb8', '#6fc392', '#3f9a5f'];
+    var svg = el('svg', { viewBox: '0 0 ' + ((weeks + 7) * TW / 2 + 30) + ' ' + (OY + (weeks + 7) * TH / 2 + 22), role: 'img', 'aria-label': 'My GitHub contributions over the last year as a glass city: each tower is one day, taller towers are busier days' });
+    var sorted = DAYS.slice().sort(function (a, b) { return (a.w + a.d) - (b.w + b.d) || a.w - b.w; });
+    function iso(o) { return { x: OX + (o.w - o.d) * TW / 2, y: OY + (o.w + o.d) * TH / 2, h: 2 + o.count * UNIT }; }
+    var shadows = el('g', { opacity: .14 });
+    sorted.forEach(function (o) {
+      if (!o.count) return; var p = iso(o), L = p.h * .55;
+      var sh = el('polygon', { class: 'bar', points: [p.x - TW / 2, p.y + TH / 2, p.x, p.y + TH, p.x + L, p.y + TH + L * .5, p.x + L - TW / 2, p.y + TH / 2 + L * .5].join(' '), fill: '#141413' });
+      sh.style.setProperty('--w', o.w); shadows.appendChild(sh);
+    });
+    svg.appendChild(shadows);
+    sorted.forEach(function (o) {
+      var p = iso(o), lv = lvl(o.count);
+      if (!lv) { svg.appendChild(el('polygon', { points: [p.x, p.y, p.x + TW / 2, p.y + TH / 2, p.x, p.y + TH, p.x - TW / 2, p.y + TH / 2].join(' '), fill: '#e6e2d6', stroke: '#d9d6cc', 'stroke-width': .3 })); return; }
+      var c = glass[lv - 1], g = el('g', { class: 'bar' }); g.style.setProperty('--w', o.w);
+      var title = el('title', {}); title.textContent = o.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ': ' + o.count + ' contribution' + (o.count === 1 ? '' : 's'); g.appendChild(title);
+      g.appendChild(el('polygon', { points: [p.x - TW / 2, p.y - p.h + TH / 2, p.x, p.y - p.h + TH, p.x, p.y + TH, p.x - TW / 2, p.y + TH / 2].join(' '), fill: c, 'fill-opacity': .45, stroke: '#2f6b45', 'stroke-width': .25 }));
+      g.appendChild(el('polygon', { points: [p.x + TW / 2, p.y - p.h + TH / 2, p.x, p.y - p.h + TH, p.x, p.y + TH, p.x + TW / 2, p.y + TH / 2].join(' '), fill: c, 'fill-opacity': .62, stroke: '#2f6b45', 'stroke-width': .25 }));
+      g.appendChild(el('polygon', { points: [p.x, p.y - p.h, p.x + TW / 2, p.y - p.h + TH / 2, p.x, p.y - p.h + TH, p.x - TW / 2, p.y - p.h + TH / 2].join(' '), fill: c, 'fill-opacity': .85, stroke: '#ffffff', 'stroke-width': .5 }));
+      g.appendChild(el('line', { x1: p.x - TW / 2 + 1.5, y1: p.y - p.h + TH / 2 + 2, x2: p.x - TW / 2 + 1.5, y2: p.y + TH / 2 - 2, stroke: '#ffffff', 'stroke-width': .6, opacity: .7 }));
       svg.appendChild(g);
-      if (starts[w].getDate() <= 7) {
-        var lb = el('text', { x: x, y: base + 18, style: 'font:500 11px Inter,system-ui,sans-serif;fill:#5c5b56' });
-        lb.textContent = starts[w].toLocaleDateString('en-GB', { month: 'short' }); svg.appendChild(lb);
-      }
-    }
+    });
     return svg;
   }
 
@@ -301,7 +303,7 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     ov.className = 'gh3d'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'My GitHub contributions as a skyline');
     ov.innerHTML = '<div class="gh3d-head"><div class="gh3d-title"><span>GitHub activity · last 12 months</span><b>' + TOTAL + ' contributions</b></div><button type="button" class="gh3d-close" aria-label="Close skyline view">✕</button></div>' +
       '<div class="gh3d-stage"></div>' +
-      '<div class="gh3d-foot"><span>Each building is one week. Taller buildings are busier weeks.</span><span>Esc to close</span></div>';
+      '<div class="gh3d-foot"><span>Each tower is one day. Taller towers are busier days.</span><span>Esc to close</span></div>';
     ov.querySelector('.gh3d-stage').appendChild(skylineSVG());
     document.body.appendChild(ov);
     var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
