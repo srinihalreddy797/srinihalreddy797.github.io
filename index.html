@@ -186,13 +186,19 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 @media (prefers-reduced-motion:reduce){.gh-dot{animation:none}}
 .gh-graph-total{font-size:13px;color:#333}
 .gh-graph-total b{font-family:Newsreader,serif;font-weight:400;font-size:30px;color:#141413;font-variant-numeric:tabular-nums;margin-right:6px}
-.gh-graph-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:4px}
+.gh-graph-btn{display:block;width:100%;position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .gh-graph-btn svg{display:block;width:100%;min-width:520px;height:auto}
-.gh-graph-btn:focus-visible{outline:2px solid #2f9a57;outline-offset:4px}
-.gh-graph-btn rect{transition:opacity .2s ease}
-.gh-graph-btn:hover rect{opacity:.85}
-.gh-graph-hint{display:flex;align-items:center;gap:8px;font-size:12px;color:#5c5b56}
-.gh-graph-hint i{display:inline-block;width:14px;height:14px;border:1px solid #5c5b56;transform:rotate(45deg) skew(-12deg,-12deg);border-radius:2px}
+.gh-graph-btn rect{cursor:pointer;transition:opacity .15s ease}
+.gh-graph-btn rect:hover{opacity:.75}
+.gh-graph-btn rect.sel{stroke:#141413;stroke-width:1.4}
+.gh-day-tip{position:absolute;pointer-events:none;background:#141413;color:#FAF9F5;font-size:12px;padding:6px 10px;border-radius:4px;white-space:nowrap;transform:translate(-50%,calc(-100% - 8px));opacity:0;transition:opacity .15s ease;z-index:2}
+.gh-day-tip.on{opacity:1}
+.gh-graph-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gh-day-info{font-size:13px;color:#333;min-height:20px}
+.gh-3d-btn{display:inline-flex;align-items:center;gap:8px;font:500 13px Inter,system-ui,sans-serif;color:#141413;background:transparent;border:1px solid #141413;border-radius:999px;padding:8px 16px;cursor:pointer}
+.gh-3d-btn:hover{background:#141413;color:#FAF9F5}
+.gh-3d-btn:focus-visible{outline:2px solid #2f9a57;outline-offset:3px}
+.gh-3d-btn i{display:inline-block;width:12px;height:12px;border:1.5px solid currentColor;transform:rotate(45deg) skew(-12deg,-12deg);border-radius:2px}
 .gh3d{position:fixed;inset:0;z-index:200;background:#f6f2e6;background-image:linear-gradient(#e8e2d0 1px,transparent 1px),linear-gradient(90deg,#e8e2d0 1px,transparent 1px);background-size:26px 26px;display:flex;flex-direction:column;opacity:0;transition:opacity .45s ease}
 .gh3d.open{opacity:1}
 .gh3d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 20px) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
@@ -211,8 +217,8 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 </style>
 <div class="gh-graph" id="gh-graph" hidden>
 <span class="gh-graph-label">GitHub activity <span class="gh-live"><span class="gh-dot" aria-hidden="true"></span>Live · updated just now</span></span>
-<button type="button" class="gh-graph-btn" id="gh-graph-btn" aria-label="Open a 3D view of my GitHub contributions"></button>
-<span class="gh-graph-hint"><i aria-hidden="true"></i>Click the graph to explore it in 3D</span>
+<div class="gh-graph-btn" id="gh-graph-btn"></div>
+<div class="gh-graph-foot"><span class="gh-day-info" id="gh-day-info" aria-live="polite">Click a square to see that day.</span><button type="button" class="gh-3d-btn" id="gh-3d-btn"><i aria-hidden="true"></i>View in 3D</button></div>
 </div>
 <figure id="gh-fallback" style="margin:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch" hidden>
 <img src="https://ghchart.rshah.org/2f9a57/srinihalreddy797" alt="GitHub contribution graph for the past year" loading="lazy" width="663" height="104" style="display:block;width:100%;min-width:560px;height:auto" onerror="this.parentNode.hidden=true">
@@ -237,14 +243,27 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     DAYS = list.map(function (c, i) { var d = new Date(c.date + 'T00:00:00'); return { date: d, count: c.count, w: Math.floor((i + offset) / 7), d: d.getDay() }; });
     TOTAL = total; MAX = Math.max.apply(null, DAYS.map(function (o) { return o.count; })) || 1;
     var weeks = DAYS[DAYS.length - 1].w + 1, cell = 12.75;
-    var svg = el('svg', { viewBox: '0 0 ' + (weeks * cell) + ' ' + (7 * 13.5), 'aria-hidden': 'true' });
+    var svg = el('svg', { viewBox: '0 0 ' + (weeks * cell) + ' ' + (7 * 13.5), role: 'img', 'aria-label': 'GitHub contributions over the last year, ' + total + ' in total' });
     DAYS.forEach(function (o) {
-      svg.appendChild(el('rect', { x: o.w * cell, y: o.d * 13.5, width: 10, height: 10, rx: 2, fill: greens[lvl(o.count)] }));
+      var r = el('rect', { x: o.w * cell, y: o.d * 13.5, width: 10, height: 10, rx: 2, fill: greens[lvl(o.count)] }); r.__o = o; svg.appendChild(r);
     });
-    var btn = document.getElementById('gh-graph-btn');
+    var btn = document.getElementById('gh-graph-btn'), info = document.getElementById('gh-day-info');
     btn.appendChild(svg);
+    var tip = document.createElement('div'); tip.className = 'gh-day-tip'; btn.appendChild(tip);
+    function dayText(o) { return o.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) + ': ' + (o.count ? o.count + ' contribution' + (o.count > 1 ? 's' : '') : 'no contributions'); }
+    var selected = null;
+    svg.addEventListener('click', function (e) {
+      var t = e.target; if (!t.__o) return;
+      if (selected) selected.classList.remove('sel');
+      selected = t; t.classList.add('sel');
+      var br = btn.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      tip.textContent = (t.__o.count || 'No') + ' contribution' + (t.__o.count === 1 ? '' : 's') + ' · ' + t.__o.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      tip.style.left = (tr.left - br.left + tr.width / 2 + btn.scrollLeft) + 'px'; tip.style.top = (tr.top - br.top) + 'px'; tip.classList.add('on');
+      info.textContent = dayText(t.__o);
+    });
+    document.addEventListener('click', function (e) { if (!btn.contains(e.target)) { tip.classList.remove('on'); if (selected) { selected.classList.remove('sel'); selected = null; } } });
     document.getElementById('gh-graph').hidden = false;
-    btn.addEventListener('click', open3D);
+    document.getElementById('gh-3d-btn').addEventListener('click', open3D);
   }
 
   function loadThree(cb) {
@@ -263,7 +282,7 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     ov.className = 'gh3d'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'My GitHub contributions in 3D');
     ov.innerHTML = '<div class="gh3d-head"><div class="gh3d-title"><span>GitHub activity · last 12 months</span><b>' + TOTAL + ' contributions</b></div><button type="button" class="gh3d-close" aria-label="Close 3D view">✕</button></div>' +
       '<div class="gh3d-stage"><div class="gh3d-msg">Drawing your year…</div></div>' +
-      '<div class="gh3d-foot"><span>Each block is one day. Taller blocks are busier days.</span><span>Drag to turn · Esc to close</span></div>';
+      '<div class="gh3d-foot"><span>Each block is one day. Taller blocks are busier days.</span><span>Drag to turn and tilt · Scroll or pinch to zoom · Esc to close</span></div>';
     document.body.appendChild(ov);
     var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(function () { ov.classList.add('open'); });
@@ -318,7 +337,7 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
       var hatchGeo = new T.BufferGeometry(); hatchGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(hatchPos), 3));
       var hatch = new T.LineSegments(hatchGeo, new T.LineBasicMaterial({ color: 0x2a2824, transparent: true, opacity: .35 }));
       scene.add(hatch);
-      var t0 = 0, angle = -.6, drag = null;
+      var t0 = 0, angle = -.6, tilt = .62, zoom = 1, drag = null, pinch = null, pointers = {};
       function place(t) {
         var j = 0;
         DAYS.forEach(function (o, k) {
@@ -336,15 +355,27 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
         if (!running) return;
         if (!t0) t0 = now;
         place(now - t0);
-        if (!drag && !reduced) angle += .0022;
-        var dist = Math.max(66, 58 / Math.min(1, cam.aspect));
-        cam.position.set(Math.sin(angle) * dist, dist * .62, Math.cos(angle) * dist); cam.lookAt(0, 1.2, 0);
+        var dist = Math.max(66, 58 / Math.min(1, cam.aspect)) * zoom, flat = Math.cos(Math.atan(tilt));
+        cam.position.set(Math.sin(angle) * dist * flat, dist * Math.sin(Math.atan(tilt)), Math.cos(angle) * dist * flat); cam.lookAt(0, 1.2, 0);
         renderer.render(scene, cam);
         raf = requestAnimationFrame(frame);
       }
-      stage.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, a: angle }; stage.setPointerCapture(e.pointerId); });
-      stage.addEventListener('pointermove', function (e) { if (drag) angle = drag.a - (e.clientX - drag.x) * .008; });
-      stage.addEventListener('pointerup', function () { drag = null; });
+      stage.addEventListener('pointerdown', function (e) {
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY }; stage.setPointerCapture(e.pointerId);
+        var ids = Object.keys(pointers);
+        if (ids.length === 2) { var a = pointers[ids[0]], b = pointers[ids[1]]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom }; drag = null; }
+        else drag = { x: e.clientX, y: e.clientY, a: angle, t: tilt };
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (!pointers[e.pointerId]) return;
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var ids = Object.keys(pointers);
+        if (pinch && ids.length === 2) { var a = pointers[ids[0]], b = pointers[ids[1]]; zoom = Math.max(.45, Math.min(1.8, pinch.z * pinch.d / Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)))); return; }
+        if (drag) { angle = drag.a - (e.clientX - drag.x) * .008; tilt = Math.max(.15, Math.min(2.4, drag.t + (e.clientY - drag.y) * .006)); }
+      });
+      function up(e) { delete pointers[e.pointerId]; if (Object.keys(pointers).length < 2) pinch = null; if (!Object.keys(pointers).length) drag = null; }
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+      stage.addEventListener('wheel', function (e) { e.preventDefault(); zoom = Math.max(.45, Math.min(1.8, zoom * (e.deltaY > 0 ? 1.08 : .92))); }, { passive: false });
       raf = requestAnimationFrame(frame);
     });
   }
