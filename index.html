@@ -289,7 +289,8 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
   }
 
   function phaseNow() { var h = new Date().getHours(); return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; }
-  function skylineSVG() {
+  function skylineSVG(DAYS, MAX) {
+    function lvl(c) { if (!c) return 0; var f = c / MAX; return f <= .25 ? 1 : f <= .5 ? 2 : f <= .75 ? 3 : 4; }
     // Day-and-night skyline: the sky follows the visitor's clock; windows and car lights come on after dark.
     var weeks = DAYS[DAYS.length - 1].w + 1, TW = 13, TH = 6.5, UNIT = Math.min(4.2, 56 / MAX), OX = 7 * TW / 2 + 10, OY = 74;
     var shades = ['#2f6b45', '#3f9a5f', '#5cc27c', '#9be9a8'];
@@ -324,15 +325,16 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     return svg;
   }
 
-  function open3D() {
-    if (!DAYS) return;
+  function open3D(opts) {
+    if (!opts || !opts.days) opts = { days: DAYS, total: TOTAL, max: MAX, label: 'GitHub activity', unit: 'contributions' };
+    if (!opts.days) return;
     var opener = document.activeElement;
     var ov = document.createElement('div');
-    ov.className = 'gh3d'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'My GitHub contributions as a skyline');
-    ov.innerHTML = '<div class="gh3d-head"><div class="gh3d-title"><span>GitHub activity · last 12 months</span><b>' + TOTAL + ' contributions</b></div><button type="button" class="gh3d-close" aria-label="Close skyline view">✕</button></div>' +
+    ov.className = 'gh3d'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'My ' + opts.label + ' as a skyline');
+    ov.innerHTML = '<div class="gh3d-head"><div class="gh3d-title"><span>' + opts.label + ' · last 12 months</span><b>' + opts.total + ' ' + opts.unit + '</b></div><button type="button" class="gh3d-close" aria-label="Close skyline view">✕</button></div>' +
       '<div class="gh3d-stage"></div>' +
       '<div class="gh3d-foot"><span>Each building is one day. Taller buildings are busier days. The sky follows your local time.</span><div class="gh3d-times" role="group" aria-label="Time of day"><button type="button" data-t="auto" aria-pressed="true">Now</button><button type="button" data-t="dawn" aria-pressed="false">Dawn</button><button type="button" data-t="day" aria-pressed="false">Day</button><button type="button" data-t="dusk" aria-pressed="false">Dusk</button><button type="button" data-t="night" aria-pressed="false">Night</button></div><span>Esc to close</span></div>';
-    var sky = skylineSVG(); ov.querySelector('.gh3d-stage').appendChild(sky);
+    var sky = skylineSVG(opts.days, opts.max); ov.querySelector('.gh3d-stage').appendChild(sky);
     function setPhase(ph) { ov.setAttribute('data-phase', ph); sky.__setPhase(ph); }
     setPhase(phaseNow());
     ov.querySelectorAll('.gh3d-times button').forEach(function (b) {
@@ -361,6 +363,8 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     document.addEventListener('keydown', onKey);
     closeBtn.addEventListener('click', close);
   }
+
+  window.__openSkyline = open3D; // shared with the LeetCode card
 
   if (window.fetch) {
     fetch('https://github-contributions-api.jogruber.de/v4/' + USER + '?y=last')
@@ -447,6 +451,20 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 .lc-fill{height:100%;width:0;border-radius:3px;transition:width 1s ease}
 .lc-row b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
 .lc-note{font-size:13px;color:#5c5b56}
+.lc-cal{display:flex;flex-direction:column;gap:12px;border-top:1px solid #e3dfd3;padding-top:16px;min-width:0}
+.lc-cal-grid{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lc-cal-grid svg{display:block;width:100%;min-width:520px;height:auto}
+.lc-cal-grid rect{cursor:pointer;transition:opacity .15s ease}
+.lc-cal-grid rect:hover{opacity:.75}
+.lc-cal-grid rect.sel{stroke:#141413;stroke-width:1.4}
+.lc-tip{position:absolute;pointer-events:none;background:#141413;color:#FAF9F5;font-size:12px;padding:6px 10px;border-radius:4px;white-space:nowrap;transform:translate(-50%,calc(-100% - 8px));opacity:0;transition:opacity .15s ease;z-index:2}
+.lc-tip.on{opacity:1}
+.lc-cal-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lc-day{font-size:13px;color:#333;min-height:20px}
+.lc-3d{display:inline-flex;align-items:center;gap:8px;font:500 13px Inter,system-ui,sans-serif;color:#141413;background:transparent;border:1px solid #141413;border-radius:999px;padding:8px 16px;cursor:pointer}
+.lc-3d:hover{background:#141413;color:#FAF9F5}
+.lc-3d:focus-visible{outline:2px solid #2f9a57;outline-offset:3px}
+.lc-3d i{display:inline-block;width:12px;height:12px;border:1.5px solid currentColor;transform:rotate(45deg) skew(-12deg,-12deg);border-radius:2px}
 @media (prefers-reduced-motion:reduce){.lc-dot{animation:none}.lc-fill{transition:none}}
 </style>
 <div class="lc-card" id="lc-card">
@@ -458,6 +476,10 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 <div class="lc-row"><span>Hard</span><div class="lc-track"><div class="lc-fill" id="lc-hard-bar" style="background:#D97757"></div></div><b id="lc-hard">–</b></div>
 </div>
 <span class="lc-note" id="lc-note" hidden>Live stats are unavailable right now. See my profile on LeetCode.</span>
+<div class="lc-cal" id="lc-cal" hidden>
+<div class="lc-cal-grid" id="lc-cal-grid"></div>
+<div class="lc-cal-foot"><span class="lc-day" id="lc-day" aria-live="polite">Click a square to see that day.</span><button type="button" class="lc-3d" id="lc-3d"><i aria-hidden="true"></i>View in 3D</button></div>
+</div>
 </div>
 </div>
 <script>
@@ -495,6 +517,47 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     document.getElementById('lc-note').hidden = false;
   }
   sources.forEach(function (p) { p.then(show, fail); });
+
+  // ---- Submission calendar, drawn like the GitHub graph ----
+  function parseCal(c) { if (!c) return null; if (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { return null; } } return typeof c === 'object' ? c : null; }
+  var cals = [
+    get('https://alfa-leetcode-api.onrender.com/' + USER + '/calendar', function (d) { var c = parseCal(d && d.submissionCalendar); return c ? { total: 0, cal: c } : null; }),
+    get('https://leetcode-stats-api.herokuapp.com/' + USER, function (d) { var c = parseCal(d && d.submissionCalendar); return c ? { total: 0, cal: c } : null; })
+  ];
+  var drawn = false;
+  function drawCal(v) {
+    if (drawn) return; drawn = true;
+    var byDay = {}; Object.keys(v.cal).forEach(function (ts) { var d = new Date(Number(ts) * 1000); byDay[d.toISOString().slice(0, 10)] = (byDay[d.toISOString().slice(0, 10)] || 0) + Number(v.cal[ts]); });
+    var end = new Date(), list = []; end.setHours(0, 0, 0, 0);
+    // LeetCode keys each day by its UTC midnight timestamp.
+    for (var i = 364; i >= 0; i--) { var dd = new Date(end); dd.setDate(dd.getDate() - i); var utcKey = new Date(Date.UTC(dd.getFullYear(), dd.getMonth(), dd.getDate())).toISOString().slice(0, 10); list.push({ date: dd, count: byDay[utcKey] || 0 }); }
+    var offset = list[0].date.getDay();
+    var days = list.map(function (o, i) { return { date: o.date, count: o.count, w: Math.floor((i + offset) / 7), d: o.date.getDay() }; });
+    var max = Math.max.apply(null, days.map(function (o) { return o.count; })) || 1, total = days.reduce(function (a, o) { return a + o.count; }, 0);
+    var greens = ['#e9e6de', '#c6e8c9', '#8fd19a', '#46b26a', '#1f7a45'];
+    function lv(c) { if (!c) return 0; var f = c / max; return f <= .25 ? 1 : f <= .5 ? 2 : f <= .75 ? 3 : 4; }
+    var NS = 'http://www.w3.org/2000/svg', weeks = days[days.length - 1].w + 1, cell = 12.75;
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + (weeks * cell) + ' ' + (7 * 13.5)); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'LeetCode submissions over the last year, ' + total + ' in total');
+    days.forEach(function (o) { var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', o.w * cell); r.setAttribute('y', o.d * 13.5); r.setAttribute('width', 10); r.setAttribute('height', 10); r.setAttribute('rx', 2); r.setAttribute('fill', greens[lv(o.count)]); r.__o = o; svg.appendChild(r); });
+    var grid = document.getElementById('lc-cal-grid'), info = document.getElementById('lc-day');
+    grid.appendChild(svg);
+    var tip = document.createElement('div'); tip.className = 'lc-tip'; grid.appendChild(tip);
+    var selected = null;
+    svg.addEventListener('click', function (e) {
+      var t = e.target; if (!t.__o) return;
+      if (selected) selected.classList.remove('sel'); selected = t; t.classList.add('sel');
+      var o = t.__o, br = grid.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      tip.textContent = (o.count || 'No') + ' submission' + (o.count === 1 ? '' : 's') + ' · ' + o.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      tip.style.left = (tr.left - br.left + tr.width / 2 + grid.scrollLeft) + 'px'; tip.style.top = (tr.top - br.top) + 'px'; tip.classList.add('on');
+      info.textContent = o.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) + ': ' + (o.count ? o.count + ' submission' + (o.count > 1 ? 's' : '') : 'no submissions');
+    });
+    document.addEventListener('click', function (e) { if (!grid.contains(e.target)) { tip.classList.remove('on'); if (selected) { selected.classList.remove('sel'); selected = null; } } });
+    document.getElementById('lc-3d').addEventListener('click', function () {
+      if (window.__openSkyline) window.__openSkyline({ days: days, total: total, max: max, label: 'LeetCode activity', unit: 'submissions' });
+    });
+    document.getElementById('lc-cal').hidden = false;
+  }
+  cals.forEach(function (p) { p.then(drawCal, function () {}); });
 })();
 </script><p style="margin:0;font-size:14px;line-height:1.6;color:#333">Problems I have solved on LeetCode, by difficulty.</p><a href="https://leetcode.com/u/nihal_47312/" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:#141413;align-self:flex-start">View on LeetCode →</a></div></section>
 <section id="education" style="display:grid;grid-template-columns:1fr 2fr;gap:48px;border-top:1px solid #d9d6cc;padding-top:32px"><h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5c5b56">Education</h2><div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:Newsreader,serif;font-size:24px">B.Tech, CSM</span><p style="margin:0;font-size:14px;line-height:1.6;color:#333">Gokaraju Rangaraju College of Engineering, Bachupally, Hyderabad · 2024 – 2028 · CGPA 8.6</p></div></section>
