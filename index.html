@@ -201,6 +201,26 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 .gh-3d-btn i{display:inline-block;width:12px;height:12px;border:1.5px solid currentColor;transform:rotate(45deg) skew(-12deg,-12deg);border-radius:2px}
 .gh3d{position:fixed;inset:0;z-index:200;background:#FAF9F5;display:flex;flex-direction:column;opacity:0;transition:opacity .45s ease}
 .gh3d.open{opacity:1}
+.gh3d{transition:opacity .45s ease,background 1.2s ease}
+.gh3d[data-phase="dawn"]{background:linear-gradient(180deg,#f6c9a8 0%,#f4e2c8 55%,#f3efe4 100%)}
+.gh3d[data-phase="day"]{background:linear-gradient(180deg,#cfe6f2 0%,#eef5ef 60%,#FAF9F5 100%)}
+.gh3d[data-phase="dusk"]{background:linear-gradient(180deg,#3d3557 0%,#c9786a 55%,#f0b77d 100%)}
+.gh3d[data-phase="night"]{background:linear-gradient(180deg,#050807 0%,#0f1a14 70%,#142019 100%)}
+.gh3d[data-phase="dusk"] .gh3d-title b,.gh3d[data-phase="night"] .gh3d-title b{color:#f4f1ea}
+.gh3d[data-phase="dusk"] .gh3d-title span,.gh3d[data-phase="night"] .gh3d-title span,.gh3d[data-phase="night"] .gh3d-foot{color:#d9d3c4}
+.gh3d[data-phase="dusk"] .gh3d-foot{color:#3a2b25}
+.gh3d .still .bar{animation:none!important}
+.gh3d[data-phase="dusk"] .gh3d-close,.gh3d[data-phase="night"] .gh3d-close{background:transparent;color:#f4f1ea;border-color:#f4f1ea}
+.gh3d .tod-win{opacity:0;transition:opacity .8s ease}
+.gh3d[data-phase="night"] .tod-win,.gh3d[data-phase="dusk"] .tod-win.early{opacity:1}
+.gh3d .car{opacity:0;transition:opacity .8s ease}
+.gh3d[data-phase="night"] .car,.gh3d[data-phase="dusk"] .car{opacity:1}
+.gh3d .orb{transition:all 1.2s ease}
+.gh3d-times{display:flex;gap:6px;flex-wrap:wrap}
+.gh3d-times button{font:500 12px Inter,system-ui,sans-serif;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:5px 11px;cursor:pointer}
+.gh3d-times button[aria-pressed="true"]{background:#141413;color:#FAF9F5;border-color:#141413}
+.gh3d[data-phase="night"] .gh3d-times button[aria-pressed="true"]{background:#f4f1ea;color:#141413;border-color:#f4f1ea}
+.gh3d-times button:focus-visible{outline:2px solid #2f9a57;outline-offset:2px}
 .gh3d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 20px) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
 .gh3d-title{display:flex;flex-direction:column;gap:4px}
 .gh3d-title span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5c5b56}
@@ -215,7 +235,7 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 @keyframes ghArrive{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
 .gh3d-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#5c5b56;padding:0 max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(20px,env(safe-area-inset-left,0px))}
 .gh3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#5c5b56}
-@media (prefers-reduced-motion:reduce){.gh3d{transition:none}.gh3d.open .bar{animation:none}}
+@media (prefers-reduced-motion:reduce){.gh3d{transition:none}.gh3d.open .bar{animation:none}.gh3d .tod-win,.gh3d .car,.gh3d .orb{transition:none}}
 </style>
 <div class="gh-graph" id="gh-graph" hidden>
 <span class="gh-graph-label">GitHub activity <span class="gh-live"><span class="gh-dot" aria-hidden="true"></span>Live · updated just now</span></span>
@@ -268,31 +288,39 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     document.getElementById('gh-3d-btn').addEventListener('click', open3D);
   }
 
+  function phaseNow() { var h = new Date().getHours(); return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; }
   function skylineSVG() {
-    // Daylight glass city: translucent green towers on cream with soft ground shadows.
+    // Day-and-night skyline: the sky follows the visitor's clock; windows and car lights come on after dark.
     var weeks = DAYS[DAYS.length - 1].w + 1, TW = 13, TH = 6.5, UNIT = Math.min(4.2, 56 / MAX), OX = 7 * TW / 2 + 10, OY = 74;
-    var glass = ['#cfe9d6', '#a8dcb8', '#6fc392', '#3f9a5f'];
-    var svg = el('svg', { viewBox: '0 0 ' + ((weeks + 7) * TW / 2 + 30) + ' ' + (OY + (weeks + 7) * TH / 2 + 22), role: 'img', 'aria-label': 'My GitHub contributions over the last year as a glass city: each tower is one day, taller towers are busier days' });
-    var sorted = DAYS.slice().sort(function (a, b) { return (a.w + a.d) - (b.w + b.d) || a.w - b.w; });
-    function iso(o) { return { x: OX + (o.w - o.d) * TW / 2, y: OY + (o.w + o.d) * TH / 2, h: 2 + o.count * UNIT }; }
-    var shadows = el('g', { opacity: .14 });
-    sorted.forEach(function (o) {
-      if (!o.count) return; var p = iso(o), L = p.h * .55;
-      var sh = el('polygon', { class: 'bar', points: [p.x - TW / 2, p.y + TH / 2, p.x, p.y + TH, p.x + L, p.y + TH + L * .5, p.x + L - TW / 2, p.y + TH / 2 + L * .5].join(' '), fill: '#141413' });
-      sh.style.setProperty('--w', o.w); shadows.appendChild(sh);
-    });
-    svg.appendChild(shadows);
-    sorted.forEach(function (o) {
-      var p = iso(o), lv = lvl(o.count);
-      if (!lv) { svg.appendChild(el('polygon', { points: [p.x, p.y, p.x + TW / 2, p.y + TH / 2, p.x, p.y + TH, p.x - TW / 2, p.y + TH / 2].join(' '), fill: '#e6e2d6', stroke: '#d9d6cc', 'stroke-width': .3 })); return; }
-      var c = glass[lv - 1], g = el('g', { class: 'bar' }); g.style.setProperty('--w', o.w);
-      var title = el('title', {}); title.textContent = o.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ': ' + o.count + ' contribution' + (o.count === 1 ? '' : 's'); g.appendChild(title);
-      g.appendChild(el('polygon', { points: [p.x - TW / 2, p.y - p.h + TH / 2, p.x, p.y - p.h + TH, p.x, p.y + TH, p.x - TW / 2, p.y + TH / 2].join(' '), fill: c, 'fill-opacity': .45, stroke: '#2f6b45', 'stroke-width': .25 }));
-      g.appendChild(el('polygon', { points: [p.x + TW / 2, p.y - p.h + TH / 2, p.x, p.y - p.h + TH, p.x, p.y + TH, p.x + TW / 2, p.y + TH / 2].join(' '), fill: c, 'fill-opacity': .62, stroke: '#2f6b45', 'stroke-width': .25 }));
-      g.appendChild(el('polygon', { points: [p.x, p.y - p.h, p.x + TW / 2, p.y - p.h + TH / 2, p.x, p.y - p.h + TH, p.x - TW / 2, p.y - p.h + TH / 2].join(' '), fill: c, 'fill-opacity': .85, stroke: '#ffffff', 'stroke-width': .5 }));
-      g.appendChild(el('line', { x1: p.x - TW / 2 + 1.5, y1: p.y - p.h + TH / 2 + 2, x2: p.x - TW / 2 + 1.5, y2: p.y + TH / 2 - 2, stroke: '#ffffff', 'stroke-width': .6, opacity: .7 }));
-      svg.appendChild(g);
-    });
+    var shades = ['#2f6b45', '#3f9a5f', '#5cc27c', '#9be9a8'];
+    function mix(hex, f) { var n = parseInt(hex.slice(1), 16); return 'rgb(' + Math.round((n >> 16) * f) + ',' + Math.round(((n >> 8) & 255) * f) + ',' + Math.round((n & 255) * f) + ')'; }
+    var svg = el('svg', { viewBox: '0 0 ' + ((weeks + 7) * TW / 2 + 30) + ' ' + (OY + (weeks + 7) * TH / 2 + 22), role: 'img', 'aria-label': 'My GitHub contributions over the last year as a city skyline under the current time of day: each building is one day, taller buildings are busier days' });
+    var orb = el('circle', { class: 'orb', cx: 330, cy: 34, r: 12, fill: '#fff4d6' }); svg.appendChild(orb);
+    for (var lane = 0; lane < 6; lane++) {
+      var d0 = lane + .5, a = { x: OX + (0 - d0) * TW / 2, y: OY + d0 * TH / 2 + TH / 2 }, b = { x: OX + (weeks - 1 - d0) * TW / 2, y: OY + (weeks - 1 + d0) * TH / 2 + TH / 2 };
+      var car = el('circle', { class: 'car', r: .9, fill: lane % 2 ? '#ffd9a0' : '#ff6b5a' });
+      if (!reduced) car.appendChild(el('animateMotion', { dur: (9 + lane * 2.3) + 's', repeatCount: 'indefinite', begin: (-lane * 1.7) + 's', path: lane % 2 ? 'M' + a.x + ' ' + a.y + ' L' + b.x + ' ' + b.y : 'M' + b.x + ' ' + b.y + ' L' + a.x + ' ' + a.y }));
+      svg.appendChild(car);
+    }
+    var city = el('g', {}); svg.appendChild(city);
+    svg.__setPhase = function (phase) {
+      if (city.firstChild) city.classList.add('still'); // after the first build, switching time only repaints
+      while (city.firstChild) city.removeChild(city.firstChild);
+      var light = phase === 'day' || phase === 'dawn';
+      DAYS.slice().sort(function (a, b) { return (a.w + a.d) - (b.w + b.d) || a.w - b.w; }).forEach(function (o) {
+        var x = OX + (o.w - o.d) * TW / 2, y = OY + (o.w + o.d) * TH / 2, h = 2 + o.count * UNIT, lv = lvl(o.count);
+        var top = lv ? shades[lv - 1] : (light ? '#c7d3c8' : '#18231d'), side = lv ? shades[Math.max(0, lv - 2)] : (light ? '#aebcb1' : '#141c17');
+        var g = el('g', { class: 'bar' }); g.style.setProperty('--w', o.w);
+        var title = el('title', {}); title.textContent = o.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ': ' + o.count + ' contribution' + (o.count === 1 ? '' : 's'); g.appendChild(title);
+        g.appendChild(el('polygon', { points: [x - TW / 2, y - h + TH / 2, x, y - h + TH, x, y + TH, x - TW / 2, y + TH / 2].join(' '), fill: mix(side, light ? .78 : .45) }));
+        g.appendChild(el('polygon', { points: [x + TW / 2, y - h + TH / 2, x, y - h + TH, x, y + TH, x + TW / 2, y + TH / 2].join(' '), fill: mix(side, light ? .9 : .62) }));
+        g.appendChild(el('polygon', { points: [x, y - h, x + TW / 2, y - h + TH / 2, x, y - h + TH, x - TW / 2, y - h + TH / 2].join(' '), fill: top }));
+        if (o.count >= MAX * .4) for (var wy = 6; wy < h - 4; wy += 7) g.appendChild(el('rect', { class: 'tod-win' + (o.count >= MAX * .75 ? ' early' : ''), x: x + 2, y: y - h + TH / 2 + wy, width: 2.2, height: 2.6, fill: '#fff1c4' }));
+        city.appendChild(g);
+      });
+      var pos = { dawn: [60, 70, '#ffd9b0', 14], day: [210, 26, '#fffbe8', 13], dusk: [360, 74, '#ffcf8a', 15], night: [330, 30, '#e8efe9', 9] }[phase];
+      orb.setAttribute('cx', pos[0]); orb.setAttribute('cy', pos[1]); orb.setAttribute('fill', pos[2]); orb.setAttribute('r', pos[3]);
+    };
     return svg;
   }
 
@@ -303,8 +331,16 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
     ov.className = 'gh3d'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'My GitHub contributions as a skyline');
     ov.innerHTML = '<div class="gh3d-head"><div class="gh3d-title"><span>GitHub activity · last 12 months</span><b>' + TOTAL + ' contributions</b></div><button type="button" class="gh3d-close" aria-label="Close skyline view">✕</button></div>' +
       '<div class="gh3d-stage"></div>' +
-      '<div class="gh3d-foot"><span>Each tower is one day. Taller towers are busier days.</span><span>Esc to close</span></div>';
-    ov.querySelector('.gh3d-stage').appendChild(skylineSVG());
+      '<div class="gh3d-foot"><span>Each building is one day. Taller buildings are busier days. The sky follows your local time.</span><div class="gh3d-times" role="group" aria-label="Time of day"><button type="button" data-t="auto" aria-pressed="true">Now</button><button type="button" data-t="dawn" aria-pressed="false">Dawn</button><button type="button" data-t="day" aria-pressed="false">Day</button><button type="button" data-t="dusk" aria-pressed="false">Dusk</button><button type="button" data-t="night" aria-pressed="false">Night</button></div><span>Esc to close</span></div>';
+    var sky = skylineSVG(); ov.querySelector('.gh3d-stage').appendChild(sky);
+    function setPhase(ph) { ov.setAttribute('data-phase', ph); sky.__setPhase(ph); }
+    setPhase(phaseNow());
+    ov.querySelectorAll('.gh3d-times button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        ov.querySelectorAll('.gh3d-times button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var t = b.getAttribute('data-t'); setPhase(t === 'auto' ? phaseNow() : t);
+      });
+    });
     document.body.appendChild(ov);
     var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('open'); }); });
@@ -316,7 +352,12 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
       ov.style.opacity = '0';
       setTimeout(function () { ov.remove(); if (opener && opener.focus) opener.focus(); }, reduced ? 0 : 400);
     }
-    function onKey(e) { if (e.key === 'Escape') close(); if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); } }
+    function onKey(e) {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      var f = [].slice.call(ov.querySelectorAll('button')), i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
     document.addEventListener('keydown', onKey);
     closeBtn.addEventListener('click', close);
   }
