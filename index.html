@@ -121,7 +121,8 @@ html.night .theme-tg .moon{transform:none;opacity:1}
 (function(){
   var seen=false;try{seen=localStorage.getItem('portfolio-intro-seen')==='1'}catch(e){}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(seen||rm)return;
+  var force=/[?&]intro\b/.test(location.search);
+  if(!force&&(seen||rm))return;
   var r=document.documentElement;r.classList.add('intro');
   setTimeout(function(){r.classList.remove('intro')},4500);
 })();
