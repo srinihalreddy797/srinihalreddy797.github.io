@@ -134,7 +134,7 @@ html.intro-out body>*:not(#intro){transition:opacity .8s ease .1s}
 html.night #intro{background:#15130F;color:#EEE8DC}
 #intro.go{opacity:0;transform:translateY(-3%)}
 @property --intro{syntax:'<percentage>';inherits:false;initial-value:0%}
-#intro .nm{font-family:'Pinyon Script',cursive;font-weight:400;letter-spacing:0;white-space:nowrap;font-size:min(124px,9vw,calc((100vw - 32px) / 7.4));line-height:1.1;padding:.3em .55em .35em .7em;max-width:100vw;box-sizing:border-box;
+#intro .nm{font-family:'Pinyon Script',cursive;font-weight:400;letter-spacing:0;white-space:nowrap;font-size:min(124px,9vw,calc((100vw - 32px) / 7.4));line-height:1.1;padding:.75em .6em .45em .8em;max-width:100vw;box-sizing:border-box;
   -webkit-mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));
   opacity:0}
 #intro.run .nm{opacity:1;animation:introWrite 1.7s cubic-bezier(.45,.05,.35,1) forwards}
@@ -611,7 +611,7 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 <style>
 /* ---- Signature: the name reveals left to right as if being written ---- */
 @property --sig { syntax: '<percentage>'; inherits: false; initial-value: 120%; }
-h1.sheen-text.sig-write { -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--sig) - 8%), transparent var(--sig)); mask-image: linear-gradient(100deg, #000 calc(var(--sig) - 8%), transparent var(--sig)); animation: rise .8s ease both, sheen 3s linear 1s infinite, sigWrite 2.6s cubic-bezier(.45,.05,.35,1) .15s both !important; }
+h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45em -.5em -.3em -.5em !important; -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--sig) - 8%), transparent var(--sig)); mask-image: linear-gradient(100deg, #000 calc(var(--sig) - 8%), transparent var(--sig)); animation: rise .8s ease both, sheen 3s linear 1s infinite, sigWrite 2.6s cubic-bezier(.45,.05,.35,1) .15s both !important; }
 @keyframes sigWrite { from { --sig: 0%; } to { --sig: 120%; } }
 
 /* ---- Hero ink blooms that follow the cursor ---- */
