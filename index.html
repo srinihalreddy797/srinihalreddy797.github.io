@@ -130,7 +130,7 @@ html.night .theme-tg .moon{transform:none;opacity:1}
 <style>
 html.intro body>*:not(#intro){opacity:0}
 html.intro-out body>*:not(#intro){transition:opacity .8s ease .1s}
-#intro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#FAF9F5;color:#141413;cursor:pointer;transition:opacity .8s ease,transform .9s cubic-bezier(.7,0,.3,1)}
+#intro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#15130F;color:#EEE8DC;cursor:pointer;transition:opacity .8s ease,transform .9s cubic-bezier(.7,0,.3,1)}
 html.night #intro{background:#15130F;color:#EEE8DC}
 #intro.go{opacity:0;transform:translateY(-3%)}
 @property --intro{syntax:'<percentage>';inherits:false;initial-value:0%}
@@ -146,13 +146,12 @@ html.night #intro{background:#15130F;color:#EEE8DC}
 #intro .nib.lift{opacity:0;transition:opacity .5s ease}
 #intro .nib svg{position:absolute;left:0;bottom:0;width:var(--ns);height:var(--ns);overflow:visible;filter:drop-shadow(0 3px 4px rgba(20,20,19,.3))}
 #intro .nib i{position:absolute;left:calc(var(--ns) * -.3);bottom:calc(var(--ns) * -.3);width:calc(var(--ns) * .6);height:calc(var(--ns) * .6);border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.85) 0,rgba(217,119,87,.35) 40%,rgba(217,119,87,0) 70%);animation:nibGlow .5s ease-in-out infinite alternate}
-html.night #intro .nib i{background:radial-gradient(circle,rgba(233,200,140,.95) 0,rgba(217,119,87,.45) 40%,rgba(217,119,87,0) 70%)}
+#intro .nib i{background:radial-gradient(circle,rgba(233,200,140,.95) 0,rgba(217,119,87,.45) 40%,rgba(217,119,87,0) 70%)}
 @keyframes nibGlow{to{transform:scale(1.35);opacity:.75}}
 @keyframes introWrite{to{--intro:120%}}
 #intro .ln{width:0;height:1.5px;background:#D97757;transition:width .9s cubic-bezier(.2,.8,.2,1) 1.5s}
 #intro.run .ln{width:min(220px,40vw)}
-#intro .rl{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .6s ease 1.7s;color:#5c5b56}
-html.night #intro .rl{color:#A39D90}
+#intro .rl{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .6s ease 1.7s;color:#A39D90}
 #intro.run .rl{opacity:1}
 /* Heading ink-in */
 .ink-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -816,7 +815,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   function portal(){
     if(done)return;done=true;
     try{localStorage.setItem('portfolio-intro-seen','1')}catch(e){}
-    var night=root.classList.contains('night');
+    var night=true,pageNight=root.classList.contains('night'); // the intro is always dark: fire needs darkness
     var small=innerWidth<700||(navigator.hardwareConcurrency||8)<=4, perf=small?.55:1;
     var cv=document.createElement('canvas'),dpr=Math.min(small?1.5:2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;
     cv.width=W*dpr;cv.height=H*dpr;cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none';
@@ -879,7 +878,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
         ox=q.x;oy=q.y;q.vy+=0.0011*dt;q.vx*=0.995;q.x+=q.vx*dt;q.y+=q.vy*dt;nx=q.x;ny=q.y;
         x.strokeStyle='rgba('+q.c+','+f.toFixed(3)+')';x.lineWidth=q.w*(.35+f);
         x.beginPath();x.moveTo(nx-(nx-ox)*3.2,ny-(ny-oy)*3.2);x.lineTo(nx,ny);x.stroke();}
-      if(t>=T2-150&&!emb){emb=1;embers(night,cols,perf);}
+      if(t>=T2-150&&!emb){emb=1;if(pageNight)embers(true,cols,perf);}
       if(t<T2+700&&(live||P.length))requestAnimationFrame(frame);
       else{depth(1);o.remove();}
     }
