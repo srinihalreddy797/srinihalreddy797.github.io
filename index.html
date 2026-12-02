@@ -881,7 +881,8 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
     /* depth: one hardware-accelerated zoom of the page, set once rather than every frame */
     warmUp();
     function depthGo(){kids.forEach(function(e){e.style.transition='transform '+(T2-TH)+'ms cubic-bezier(.45,.05,.25,1)';e.style.transform='scale(1)';});}
-    function depthEnd(){kids.forEach(function(e){e.style.transition='';e.style.transform='';e.style.transformOrigin='';e.style.willChange='';});}
+    /* keep the layers (will-change) so ending the zoom needs no redraw of the hero */
+    function depthEnd(){kids.forEach(function(e){e.style.transition='';e.style.transform='';e.style.transformOrigin='';});}
     function sm(k){k=Math.max(0,Math.min(1,k));return k*k*k*(k*(6*k-15)+10);}
     function R(t){ if(t<TO)return r0; return r0*(1+.06*Math.min(1,(t-TO)/(TH-TO)))+(Rmax-r0*1.06)*sm((t-TH)/(T2-TH)); }
     function ci(){return Math.random()<.3?4:(Math.random()*4)|0;}
