@@ -909,14 +909,9 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
         if(q.k===2){q.ph+=dt*.006;q.x+=q.vx*dt;q.y+=q.vy*dt;BM[bk(q.c,f*(.55+.45*Math.sin(q.ph)))].push(q.x,q.y,q.w);continue;}
         var ox=q.x,oy=q.y,cu=.0016*dt,vx=q.vx*Math.cos(cu)-q.vy*Math.sin(cu),vy=q.vx*Math.sin(cu)+q.vy*Math.cos(cu);q.vx=vx*.996;q.vy=vy*.996+0.00035*dt;
         q.x+=q.vx*dt;q.y+=q.vy*dt;BS[bk(q.c,f*f)].push(q.x-(q.x-ox)*4,q.y-(q.y-oy)*4,q.x,q.y);}
-      if(t>=TC&&t<TCE){ /* 4 · the portal closes behind you */
-        var kc=(t-TC)/(TCE-TC),rc=Rmax*Math.pow(1-kc,2.2);ring(cx,Math.max(2,rc),0,6.283,.9*(1-kc*.3),Math.min(1.2,rc/220));
-        var nc=Math.round(30*perf*dt/16);for(var c2=0;c2<nc&&P.length<maxP;c2++){var ac=Math.random()*6.283;spray(cx+Math.cos(ac)*rc,cy+Math.sin(ac)*rc,ac,1,.15);}
-      }
-      if(t>=TCE&&!snap){snap=1;for(var sb=0;sb<Math.round(120*perf);sb++){var as=Math.random()*6.283;spray(cx,cy,as,1,.5);}}
       P=NP;flush();
       if(t>=T2-150&&!emb){emb=1;if(pageNight)embers(true,cols,perf);}
-      if(t<TCE+900&&(t<TCE||P.length))requestAnimationFrame(frame);
+      if(t<T2+700&&(live||P.length))requestAnimationFrame(frame);
       else{depthEnd();o.remove();}
     }
     requestAnimationFrame(frame);
