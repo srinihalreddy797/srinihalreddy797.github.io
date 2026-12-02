@@ -810,6 +810,18 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
 })();
 </script>
 <script>
+/* Frame-rate meter: only when the URL has ?fps (for checking smoothness on a real device) */
+(function(){
+  if(!/[?&]fps\b/.test(location.search))return;
+  var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;top:8px;z-index:100000;font:600 12px/1.4 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.8);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.documentElement.appendChild(d);
+  var last=performance.now(),acc={},cur=[],t1=last;window.__ph=window.__ph||'write';
+  (function f(n){var dt=n-last;last=n;var ph=window.__ph||'page';(acc[ph]=acc[ph]||[]).push(dt);cur.push(dt);
+    if(n-t1>400){var a=cur.reduce(function(x,y){return x+y},0)/cur.length;
+      var rows=Object.keys(acc).map(function(k){var v=acc[k],av=v.reduce(function(x,y){return x+y},0)/v.length;return (k+'        ').slice(0,8)+' '+Math.round(1000/av)+' fps  worst '+Math.round(Math.max.apply(null,v))+'ms';});
+      d.textContent='now '+Math.round(1000/a)+' fps\n'+rows.join('\n');cur=[];t1=n;}
+    requestAnimationFrame(f);})(last);
+})();
 /* Opening reveal (first visit) */
 (function(){
   var root=document.documentElement; if(!root.classList.contains('intro'))return;
@@ -829,8 +841,11 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
      spark portal, the page appears inside it (slightly far away, like looking through a doorway), the portal sweeps
      open, and a few embers drift down over the page before fading. */
   var tipX=null,tipY=null;
+  var held=[];
+  function holdAnims(){try{held=document.getAnimations().filter(function(a){return a.playState==='running'&&a.effect&&a.effect.getComputedTiming().iterations===Infinity;});held.forEach(function(a){a.pause();});}catch(e){held=[];}}
+  function releaseAnims(){held.forEach(function(a){try{a.play();}catch(e){}});held=[];}
   function portal(){
-    if(done)return;done=true;
+    if(done)return;done=true;holdAnims();
     try{localStorage.setItem('portfolio-intro-seen','1')}catch(e){}
     var pageNight=root.classList.contains('night'); // the intro itself is always dark: fire needs darkness
     var small=innerWidth<700||(navigator.hardwareConcurrency||8)<=4, perf=small?.5:.85, maxP=small?600:1300;
@@ -879,13 +894,13 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
       /* crackle: short bright flashes at random points on the rim */
       for(var c=0;c<4;c++){if(Math.random()<.55){var ca=a1+Math.random()*(a2-a1);x.strokeStyle='rgba('+HOT+','+(.6*f).toFixed(3)+')';x.lineWidth=2+Math.random()*2.5;x.beginPath();x.arc(cx,cy,rad,ca,ca+.05+Math.random()*.12);x.stroke();}}}
     var SPIN=0.0105,head=null,emb=0,dz=0,phase=a0,NHS=3,snap=0;
-    function frame(now){try{step(now)}catch(e){depthEnd();root.classList.remove('intro');rewrite();o.remove();}}
+    function frame(now){try{step(now)}catch(e){root.classList.remove('portal-on');releaseAnims();depthEnd();root.classList.remove('intro');rewrite();o.remove();}}
     function step(now){
       var t=now-t0,dt=Math.min(34,now-last);last=now;
       if(dt>24){slow++;if(slow>5&&perf>.3){perf*=.75;maxP=Math.round(maxP*.75);slow=0;}}else slow=Math.max(0,slow-1);
-      TN=t;var rad=R(t),live=t<T2;
+      TN=t;var rad=R(t),live=t<T2;window.__ph=t<TT?'conjure':t<TO?'ignite':t<TH?'hold':t<T2?'expand':t<TCE?'close':'after';
       x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
-      if(t>=TO&&!opened){opened=true;o.classList.add('opened');o.style.setProperty('background','transparent','important');o.style.pointerEvents='none';root.classList.remove('intro');rewrite();depthStart();setTimeout(depthGo,Math.max(0,TH-TO));}
+      if(t>=TO&&!opened){opened=true;root.classList.add('portal-on');o.classList.add('opened');o.style.setProperty('background','transparent','important');o.style.pointerEvents='none';root.classList.remove('intro');rewrite();depthStart();setTimeout(depthGo,Math.max(0,TH-TO));}
       if(opened&&t<T2){ /* darkness with a hole, drawn in the canvas (no per-frame CSS mask) */
         x.fillStyle=bgG;x.fillRect(0,0,W,H);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(cx,cy,Math.max(0,rad-8),0,6.283);x.fill();}
       x.globalCompositeOperation='lighter';
@@ -938,10 +953,10 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
       }
       if(t>=TCE&&!snap){snap=1;for(var sb=0;sb<Math.round(70*perf);sb++){var as=Math.random()*6.283;spray(cx,cy,as,1,.5);}}
       P=NP;if(opened&&t<T2){x.save();x.beginPath();x.rect(0,0,W,H);x.arc(cx,cy,Math.max(0,rad-6),0,6.283,true);x.clip('evenodd');flush();x.restore();}else flush();
-      if(t>=TCE+80&&!dz){dz=1;depthEnd();}
+      if(t>=TCE+80&&!dz){dz=1;depthEnd();root.classList.remove('portal-on');releaseAnims();}
       if(t>=TCE+250&&!emb){emb=1;if(pageNight)embers(true,cols,perf);}
       if(t<TCE+900&&(t<TCE||P.length))requestAnimationFrame(frame);
-      else{depthEnd();o.remove();if(!emb&&pageNight){emb=1;embers(true,cols,perf);}}
+      else{depthEnd();root.classList.remove('portal-on');releaseAnims();o.remove();if(!emb&&pageNight){emb=1;embers(true,cols,perf);}}
     }
     requestAnimationFrame(frame);
   }
