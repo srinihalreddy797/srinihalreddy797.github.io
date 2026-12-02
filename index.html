@@ -135,15 +135,23 @@ html.night #intro{background:#15130F;color:#EEE8DC}
 #intro.go{opacity:0;transform:translateY(-3%)}
 @property --intro{syntax:'<percentage>';inherits:false;initial-value:0%}
 #intro .nm{font-family:'Pinyon Script',cursive;font-weight:400;letter-spacing:0;white-space:nowrap;font-size:min(124px,9vw,calc((100vw - 32px) / 7.4));line-height:1.1;padding:.75em .6em .45em .8em;max-width:100vw;box-sizing:border-box;
-  -webkit-mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--intro) - 5%),transparent var(--intro));mask-image:linear-gradient(90deg,#000 calc(var(--intro) - 5%),transparent var(--intro));
   opacity:0}
-#intro.run .nm{opacity:1;animation:introWrite 1.7s cubic-bezier(.45,.05,.35,1) forwards}
+#intro.run .nm{opacity:1}
+#intro.run.css-write .nm{animation:introWrite 1.9s cubic-bezier(.45,.05,.35,1) forwards}
 #intro .nm-s{display:inline-block;font-family:'Meddon',cursive;font-size:1.1em;line-height:.8}
 #intro .nm-sp{display:inline-block;width:.25em}
+#intro .nib{--ns:30px;position:fixed;left:0;top:0;width:var(--ns);height:var(--ns);pointer-events:none;opacity:0;will-change:transform;transition:opacity .35s ease}
+#intro .nib.on{opacity:1}
+#intro .nib.lift{opacity:0;transition:opacity .5s ease}
+#intro .nib svg{position:absolute;left:0;bottom:0;width:var(--ns);height:var(--ns);overflow:visible;filter:drop-shadow(0 3px 4px rgba(20,20,19,.3))}
+#intro .nib i{position:absolute;left:calc(var(--ns) * -.3);bottom:calc(var(--ns) * -.3);width:calc(var(--ns) * .6);height:calc(var(--ns) * .6);border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.85) 0,rgba(217,119,87,.35) 40%,rgba(217,119,87,0) 70%);animation:nibGlow .5s ease-in-out infinite alternate}
+html.night #intro .nib i{background:radial-gradient(circle,rgba(233,200,140,.95) 0,rgba(217,119,87,.45) 40%,rgba(217,119,87,0) 70%)}
+@keyframes nibGlow{to{transform:scale(1.35);opacity:.75}}
 @keyframes introWrite{to{--intro:120%}}
-#intro .ln{width:0;height:1.5px;background:#D97757;transition:width 1s cubic-bezier(.2,.8,.2,1) 1.3s}
+#intro .ln{width:0;height:1.5px;background:#D97757;transition:width 1s cubic-bezier(.2,.8,.2,1) 1.85s}
 #intro.run .ln{width:min(220px,40vw)}
-#intro .rl{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .7s ease 1.5s;color:#5c5b56}
+#intro .rl{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .7s ease 2.05s;color:#5c5b56}
 html.night #intro .rl{color:#A39D90}
 #intro.run .rl{opacity:1}
 /* Heading ink-in */
@@ -800,7 +808,57 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
     var h1=document.querySelector('h1.sig-write'); if(h1){h1.classList.remove('sig-write');void h1.offsetWidth;h1.classList.add('sig-write');}
     setTimeout(function(){o.remove();root.classList.remove('intro-out')},1000);
   }
-  function start(){o.classList.add('run');setTimeout(finish,2900);}
+  var nm=o.querySelector('.nm');
+  var nib=document.createElement('div');nib.className='nib';
+  nib.innerHTML='<i></i><svg viewBox="0 0 30 30"><g transform="rotate(32 0 30)"><rect x="-5.2" y="-34" width="10.4" height="34" rx="4.5" fill="currentColor"/><rect x="-5.6" y="-2" width="11.2" height="3.2" rx="1" fill="#C9A96E"/><path d="M0 30 L-5.6 13 Q-6 5 -4 1 L4 1 Q6 5 5.6 13 Z" fill="#D9B877" stroke="#8a6d3b" stroke-width=".7"/><path d="M0 30 L0 12.5" stroke="#5a4526" stroke-width=".8"/><circle cx="0" cy="11.5" r="1.5" fill="#5a4526"/></g></svg>';
+  o.appendChild(nib);
+  /* Trace the ink: render the name to a canvas exactly where it sits, then for each column follow the stroke nearest the last one. */
+  function inkPath(r){
+    try{
+      var dpr=1,W=Math.ceil(r.width),H=Math.ceil(r.height);
+      var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+      x.fillStyle='#000';x.textBaseline='alphabetic';
+      var probe=document.createElement('span');probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+      nm.appendChild(probe);var base=probe.getBoundingClientRect().top-r.top;probe.remove();
+      var cs=getComputedStyle(nm),fs=parseFloat(cs.fontSize);
+      var sEl=nm.querySelector('.nm-s'),sr=sEl.getBoundingClientRect();
+      x.font=(fs*1.1)+'px Meddon';x.fillText('S',sr.left-r.left,base);
+      var walker=document.createTreeWalker(nm,NodeFilter.SHOW_TEXT),n,rg=document.createRange();
+      x.font=fs+'px "Pinyon Script"';
+      while((n=walker.nextNode())){ if(n.parentNode===sEl)continue; rg.selectNodeContents(n); var tr=rg.getBoundingClientRect(); x.fillText(n.data,tr.left-r.left,base); }
+      var d=x.getImageData(0,0,W,H).data,pts=[],prev=null;
+      for(var cx=0;cx<W;cx+=2){
+        var runs=[],y0=-1;
+        for(var y=0;y<H;y++){var on=d[(y*W+cx)*4+3]>60; if(on&&y0<0)y0=y; if(!on&&y0>=0){runs.push((y0+y)/2);y0=-1;}}
+        if(y0>=0)runs.push((y0+H)/2);
+        if(runs.length){var best=runs[0];if(prev!==null){runs.forEach(function(v){if(Math.abs(v-prev)<Math.abs(best-prev))best=v;});}
+          prev=prev===null?best:prev*0.55+best*0.45;}
+        pts.push(prev);
+      }
+      var first=pts.find(function(v){return v!==null});
+      return {pts:pts.map(function(v){return v===null?first:v}),base:base};
+    }catch(e){return null;}
+  }
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function start(){
+    o.classList.add('run');
+    var r=nm.getBoundingClientRect(),path=inkPath(r);
+    if(!path){o.classList.add('css-write');setTimeout(finish,3200);return;}
+    var padL=parseFloat(getComputedStyle(nm).paddingLeft),padR=parseFloat(getComputedStyle(nm).paddingRight);
+    var x0=padL*0.55,x1=r.width-padR*0.6,D=1900,t0=performance.now();
+    var ns=Math.max(20,Math.min(58,parseFloat(getComputedStyle(nm).fontSize)*0.42));nib.style.setProperty('--ns',ns+'px');
+    nib.classList.add('on');
+    function frame(now){
+      if(done)return;
+      var t=Math.min(1,(now-t0)/D),e=ease(t),fx=x0+(x1-x0)*e;
+      nm.style.setProperty('--intro',((fx+r.width*0.03)/r.width*100)+'%');
+      var i=Math.max(0,Math.min(path.pts.length-1,Math.round(fx/2))),y=path.pts[i];
+      nib.style.transform='translate('+(r.left+fx)+'px,'+(r.top+y-ns)+'px)';
+      if(t<1)requestAnimationFrame(frame);
+      else{nm.style.setProperty('--intro','130%');nib.classList.add('lift');nib.style.transition='transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s ease';nib.style.transform='translate('+(r.left+fx+ns*1.3)+'px,'+(r.top+y-ns*2.6)+'px)';setTimeout(finish,1300);}
+    }
+    requestAnimationFrame(frame);
+  }
   o.addEventListener('click',finish);addEventListener('keydown',finish,{once:true});
   var f=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('64px "Pinyon Script"'),document.fonts.load('64px "Meddon"')]):null;
   var started=false;function go(){if(!started){started=true;requestAnimationFrame(start);}}
