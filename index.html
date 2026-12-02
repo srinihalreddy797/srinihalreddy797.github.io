@@ -134,7 +134,7 @@ html.intro-out body>*:not(#intro){transition:opacity .8s ease .1s}
 html.night #intro{background:#15130F;color:#EEE8DC}
 #intro.go{opacity:0;transform:translateY(-3%)}
 @property --intro{syntax:'<percentage>';inherits:false;initial-value:0%}
-#intro .nm{font-family:'Pinyon Script',cursive;font-weight:400;letter-spacing:0;white-space:nowrap;font-size:clamp(52px,9vw,124px);line-height:1.1;padding:0 .3em;
+#intro .nm{font-family:'Pinyon Script',cursive;font-weight:400;letter-spacing:0;white-space:nowrap;font-size:min(124px,9vw,calc((100vw - 32px) / 7.4));line-height:1.1;padding:.3em .55em .35em .7em;max-width:100vw;box-sizing:border-box;
   -webkit-mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));
   opacity:0}
 #intro.run .nm{opacity:1;animation:introWrite 1.7s cubic-bezier(.45,.05,.35,1) forwards}
