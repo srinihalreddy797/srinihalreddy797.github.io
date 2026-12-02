@@ -24,7 +24,58 @@ div>section{animation:rise .8s ease .3s both}
 @media (prefers-reduced-motion:reduce){header>*,div>section{animation:none !important}div[aria-hidden]{display:none}}
 </style>
 
-<style>@view-transition{navigation:auto}::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}img[alt="MenuMind AI assistant home screen"]{view-transition-name:mm-shot}</style><script>addEventListener('pagereveal',function(e){if(e.viewTransition){var w=document.querySelector('div[aria-hidden="true"][style*="wipeout"]');if(w)w.style.display='none';}});</script>
+<style>@view-transition{navigation:auto}::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}img[alt="MenuMind AI assistant home screen"]{view-transition-name:mm-shot}</style><script>addEventListener('pagereveal',function(e){if(e.viewTransition){var w=document.querySelector('div[aria-hidden="true"][style*="wipeout"]');if(w)w.style.display='none';}});</script><script>
+/* Theme before first paint: saved choice wins; otherwise night from 7pm to 6am in the visitor's own time. */
+(function(){var t=null;try{t=localStorage.getItem('portfolio-theme')}catch(e){}
+var h=new Date().getHours();if(t==='night'||(!t&&(h>=19||h<6)))document.documentElement.classList.add('night');})();
+</script>
+<style>
+html.night{color-scheme:dark;--n-bg:#15130F;--n-surf:#201D19;--n-surf2:#2A2621;--n-ink:#EEE8DC;--n-mute:#A39D90;--n-body:#D2CCC0;--n-line:#3A352E}
+html.night,html.night body{background:var(--n-bg)!important;color:var(--n-ink)!important}
+html.night a{color:var(--n-ink)}
+html.night a:hover{color:var(--n-mute)}
+html.night [style*="color:#141413" i]{color:var(--n-ink)!important}
+html.night [style*="color:#5c5b56" i]{color:var(--n-mute)!important}
+html.night [style*="color:#333" i]{color:var(--n-body)!important}
+html.night [style*="#d9d6cc" i]{border-color:var(--n-line)!important}
+html.night [style*="border:2px solid #141413" i],html.night [style*="border:1px solid #141413" i]{border-color:var(--n-ink)!important}
+html.night [style*="background:#EFEDE5" i],html.night [style*="background:#F3F1EA" i],html.night [style*="background:#F4F1EA" i]{background-color:var(--n-surf)!important}
+html.night [style*="background:#FAF9F5" i]{background-color:var(--n-bg)!important}
+html.night a[style*="background:#141413" i]{background:var(--n-ink)!important;color:var(--n-bg)!important}
+html.night a[style*="background:#141413" i] *{color:var(--n-bg)!important}
+html.night .sheen-text{background-image:linear-gradient(100deg,#EEE8DC 35%,#C9A96E 50%,#EEE8DC 65%)!important}
+html.night section#work h2::after,html.night section#about h2::after{background:var(--n-ink)}
+html.night section#work a>:last-child::before,html.night section#work a>:last-child::after{border-color:var(--n-line)}
+html.night .ink-canvas{mix-blend-mode:screen}
+html.night .wash,html.night .wash2{filter:saturate(1.15) brightness(.62)}
+html.night .flow-art{filter:brightness(1.4)}
+html.night .gh-graph,html.night .lc-card{background:var(--n-surf)!important}
+html.night .gh-graph-label,html.night .gh-live,html.night .lc-label,html.night .lc-live,html.night .lc-note,html.night .lc-row span:first-child{color:var(--n-mute)!important}
+html.night .gh-graph-total,html.night .gh-day-info,html.night .lc-total,html.night .lc-row,html.night .lc-day{color:var(--n-body)!important}
+html.night .gh-graph-total b,html.night .lc-total b{color:var(--n-ink)!important}
+html.night rect[fill="#e9e6de"]{fill:var(--n-surf2)}
+html.night .lc-track{background:var(--n-surf2)!important}
+html.night .lc-cal{border-top-color:var(--n-line)!important}
+html.night .gh-graph-btn rect.sel,html.night .lc-cal-grid rect.sel{stroke:var(--n-ink)!important}
+html.night .gh-day-tip,html.night .lc-tip,html.night .snd-label{background:var(--n-ink)!important;color:var(--n-bg)!important}
+html.night .gh-3d-btn,html.night .lc-3d{color:var(--n-ink)!important;border-color:var(--n-ink)!important}
+html.night .gh-3d-btn:hover,html.night .lc-3d:hover{background:var(--n-ink)!important;color:var(--n-bg)!important}
+html.night .snd{background:rgba(32,29,25,.9)!important;color:var(--n-ink)!important;border-color:var(--n-line)!important}
+html.night img{filter:brightness(.94)}
+html.theme-anim,html.theme-anim *{transition:background-color .6s ease,color .6s ease,border-color .6s ease,fill .6s ease!important}
+/* toggle */
+.theme-tg{width:36px;height:36px;border-radius:50%;border:1px solid #d9d6cc;background:transparent;color:#141413;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;position:relative;overflow:hidden}
+.theme-tg:hover{border-color:#141413}
+.theme-tg:focus-visible{outline:2px solid #D97757;outline-offset:3px}
+.theme-tg svg{position:absolute;width:18px;height:18px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.theme-tg .moon{transform:translateY(120%) rotate(-40deg);opacity:0}
+html.night .theme-tg{color:var(--n-ink);border-color:var(--n-line)}
+html.night .theme-tg:hover{border-color:var(--n-ink)}
+html.night .theme-tg .sun{transform:translateY(-120%) rotate(90deg);opacity:0}
+html.night .theme-tg .moon{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.theme-tg svg{transition:none}html.theme-anim,html.theme-anim *{transition:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -137,5 +188,26 @@ div>section{animation:rise .8s ease .3s both}
 </footer>
 
 </div>
+<script>
+/* Sun/moon toggle, placed at the right end of the top nav (or top-right if a page has no nav). */
+(function(){
+  var root=document.documentElement;
+  var b=document.createElement('button');b.type='button';b.className='theme-tg';
+  b.innerHTML='<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'+
+              '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>';
+  function sync(){var n=root.classList.contains('night');b.setAttribute('aria-pressed',n?'true':'false');b.setAttribute('aria-label',n?'Switch to day mode':'Switch to night mode');b.title=n?'Day mode':'Night mode';}
+  sync();
+  b.addEventListener('click',function(){
+    root.classList.add('theme-anim');
+    var n=root.classList.toggle('night');
+    try{localStorage.setItem('portfolio-theme',n?'night':'day')}catch(e){}
+    sync();setTimeout(function(){root.classList.remove('theme-anim')},700);
+  });
+  var nav=document.querySelector('nav');
+  if(nav){nav.appendChild(b);}
+  else{b.style.cssText='position:fixed;top:16px;right:16px;z-index:40;background:rgba(250,249,245,.9)';document.body.appendChild(b);}
+})();
+</script>
+
 </body>
 </html>
