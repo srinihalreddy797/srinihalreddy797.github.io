@@ -810,18 +810,6 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
 })();
 </script>
 <script>
-/* Frame-rate meter: only when the URL has ?fps (for checking smoothness on a real device) */
-(function(){
-  if(!/[?&]fps\b/.test(location.search))return;
-  var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;top:8px;z-index:100000;font:600 12px/1.4 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.8);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
-  document.documentElement.appendChild(d);
-  var last=performance.now(),acc={},cur=[],t1=last;window.__ph=window.__ph||'write';
-  (function f(n){var dt=n-last;last=n;var ph=window.__ph||'page';(acc[ph]=acc[ph]||[]).push(dt);cur.push(dt);
-    if(n-t1>400){var a=cur.reduce(function(x,y){return x+y},0)/cur.length;
-      var rows=Object.keys(acc).map(function(k){var v=acc[k],av=v.reduce(function(x,y){return x+y},0)/v.length;return (k+'        ').slice(0,8)+' '+Math.round(1000/av)+' fps  worst '+Math.round(Math.max.apply(null,v))+'ms';});
-      d.textContent='now '+Math.round(1000/a)+' fps\n'+rows.join('\n');cur=[];t1=n;}
-    requestAnimationFrame(f);})(last);
-})();
 /* Opening reveal (first visit) */
 (function(){
   var root=document.documentElement; if(!root.classList.contains('intro'))return;
@@ -913,7 +901,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
       var t=now-t0,dt=Math.min(34,now-last);last=now;
       if(dt>24){slow++;if(slow>5&&perf>.3){perf*=.75;maxP=Math.round(maxP*.75);slow=0;}}else slow=Math.max(0,slow-1);
       TN=t;var rad=R(t),live=t<T2;
-window.__ph=t<TT?'conjure':t<TO?'ignite':t<TH?'hold':t<T2?'expand':t<TCE?'close':'after';
+
       x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
       if(t>=TO&&!opened){opened=true;root.classList.add('portal-on');o.classList.add('opened');o.style.setProperty('background','transparent','important');o.style.pointerEvents='none';setTimeout(depthGo,Math.max(0,TH-TO));}
       if(opened&&t<T2){ /* darkness with a hole, drawn in the canvas (no per-frame CSS mask) */
