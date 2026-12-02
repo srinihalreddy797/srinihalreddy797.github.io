@@ -907,7 +907,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   var nm=o.querySelector('.nm');
   var nib=document.createElement('div');nib.className='nib';
   nib.innerHTML='<i></i><svg viewBox="0 0 30 30"><g transform="rotate(32 0 30)"><rect x="-5.2" y="-34" width="10.4" height="34" rx="4.5" fill="currentColor"/><rect x="-5.6" y="-2" width="11.2" height="3.2" rx="1" fill="#C9A96E"/><path d="M0 30 L-5.6 13 Q-6 5 -4 1 L4 1 Q6 5 5.6 13 Z" fill="#D9B877" stroke="#8a6d3b" stroke-width=".7"/><path d="M0 30 L0 12.5" stroke="#5a4526" stroke-width=".8"/><circle cx="0" cy="11.5" r="1.5" fill="#5a4526"/></g></svg>';
-  o.appendChild(nib);
+  /* pen removed: the nib element is kept detached so nothing shows */
   /* Trace the ink: render the name to a canvas exactly where it sits, then for each column follow the stroke nearest the last one. */
   function inkPath(r){
     try{
@@ -951,7 +951,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
       var i=Math.max(0,Math.min(path.pts.length-1,Math.round(fx/2))),y=path.pts[i];
       nib.style.transform='translate('+(r.left+fx)+'px,'+(r.top+y-ns)+'px)';
       if(t<1)requestAnimationFrame(frame);
-      else{nm.style.setProperty('--intro','130%');nib.style.transition='transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s ease';nib.style.transform='translate('+(r.left+fx+ns*1.3)+'px,'+(r.top+y-ns*2.6)+'px)';tipX=r.left+fx+ns*1.3;tipY=r.top+y-ns*1.6;setTimeout(portal,800);}
+      else{nm.style.setProperty('--intro','130%');nib.style.transition='transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s ease';nib.style.transform='translate('+(r.left+fx+ns*1.3)+'px,'+(r.top+y-ns*2.6)+'px)';tipX=r.left+fx;tipY=r.top+y;setTimeout(portal,800);}
     }
     requestAnimationFrame(frame);
   }
