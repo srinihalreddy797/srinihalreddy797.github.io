@@ -134,10 +134,12 @@ html.intro-out body>*:not(#intro){transition:opacity .8s ease .1s}
 html.night #intro{background:#15130F;color:#EEE8DC}
 #intro.go{opacity:0;transform:translateY(-3%)}
 @property --intro{syntax:'<percentage>';inherits:false;initial-value:0%}
-#intro .nm{font-family:'Pinyon Script',cursive;font-size:clamp(52px,9vw,124px);line-height:1.1;padding:0 .3em;
+#intro .nm{font-family:'Pinyon Script',cursive;font-weight:400;letter-spacing:0;white-space:nowrap;font-size:clamp(52px,9vw,124px);line-height:1.1;padding:0 .3em;
   -webkit-mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));mask-image:linear-gradient(100deg,#000 calc(var(--intro) - 10%),transparent var(--intro));
   opacity:0}
 #intro.run .nm{opacity:1;animation:introWrite 1.7s cubic-bezier(.45,.05,.35,1) forwards}
+#intro .nm-s{display:inline-block;font-family:'Meddon',cursive;font-size:1.1em;line-height:.8}
+#intro .nm-sp{display:inline-block;width:.25em}
 @keyframes introWrite{to{--intro:120%}}
 #intro .ln{width:0;height:1.5px;background:#D97757;transition:width 1s cubic-bezier(.2,.8,.2,1) 1.3s}
 #intro.run .ln{width:min(220px,40vw)}
@@ -788,7 +790,7 @@ h1.sheen-text.sig-write { -webkit-mask-image: linear-gradient(100deg, #000 calc(
 (function(){
   var root=document.documentElement; if(!root.classList.contains('intro'))return;
   var o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');
-  o.innerHTML='<div class="nm">Srinihal Reddy</div><div class="ln"></div><div class="rl">AI / ML Engineer</div>';
+  o.innerHTML='<div class="nm"><span class="nm-s">S</span>rinihal<span class="nm-sp"></span>Reddy</div><div class="ln"></div><div class="rl">AI / ML Engineer</div>';
   document.body.appendChild(o);
   var done=false;
   function finish(){
@@ -800,7 +802,7 @@ h1.sheen-text.sig-write { -webkit-mask-image: linear-gradient(100deg, #000 calc(
   }
   function start(){o.classList.add('run');setTimeout(finish,2900);}
   o.addEventListener('click',finish);addEventListener('keydown',finish,{once:true});
-  var f=document.fonts&&document.fonts.load?document.fonts.load('64px "Pinyon Script"'):null;
+  var f=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('64px "Pinyon Script"'),document.fonts.load('64px "Meddon"')]):null;
   var started=false;function go(){if(!started){started=true;requestAnimationFrame(start);}}
   if(f)f.then(go,go);setTimeout(go,700);
 })();
