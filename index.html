@@ -153,14 +153,6 @@ html.night #intro{background:#1f0a10;color:#F2D8C8}
 #intro.run .ln{width:min(220px,40vw)}
 #intro .rl{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .6s ease 1.7s;color:#B08A8A}
 #intro.run .rl{opacity:1}
-/* Cinematic spotlight: a red glow in the centre fading to black, flickering on like a stage light */
-#intro .spot{position:absolute;inset:0;pointer-events:none}
-#intro .spot-in{position:absolute;inset:0;opacity:0;background:radial-gradient(circle farthest-corner at 50% 47%,#93303a 0%,#6b2029 14%,#3e1117 32%,#1a0709 58%,#0c0304 100%)}
-#intro.run .spot-in{animation:spotOn 1s steps(1,end) forwards}
-@keyframes spotOn{0%{opacity:0}8%{opacity:.55}14%{opacity:.1}22%{opacity:.8}30%{opacity:.35}40%{opacity:1}100%{opacity:1}}
-#intro .nm,#intro .ln,#intro .rl{position:relative;z-index:1}
-#intro::before{z-index:1}
-
 /* 1 · textured dark backdrop with a soft vignette */
 #intro{background:radial-gradient(ellipse 75% 70% at 50% 46%,#34121a 0%,#1f0a10 55%,#0a0305 100%)!important}
 #intro::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
@@ -822,7 +814,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
 (function(){
   var root=document.documentElement; if(!root.classList.contains('intro'))return;
   var o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');
-  o.innerHTML='<div class="spot"><div class="spot-in"></div></div><div class="nm"><span class="nm-s">S</span>rinihal<span class="nm-sp"></span>Reddy</div><div class="ln"></div><div class="rl">AI / ML Engineer</div><div class="skip"><span class="c">Click to skip</span><span class="t">Tap to skip</span></div>';
+  o.innerHTML='<div class="nm"><span class="nm-s">S</span>rinihal<span class="nm-sp"></span>Reddy</div><div class="ln"></div><div class="rl">AI / ML Engineer</div><div class="skip"><span class="c">Click to skip</span><span class="t">Tap to skip</span></div>';
   document.body.appendChild(o);
   var done=false;
   var sigHeld=[];
@@ -869,7 +861,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
     var r0=Math.min(W,H)*0.2,Rmax=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+60;
     var HOT='255,232,200',cols=['255,180,110','250,140,70','230,105,50','255,205,150',HOT],NC=cols.length,NA=6;
     var P=[],t0=performance.now(),opened=false,last=t0,slow=0;
-    var bgG=x.createRadialGradient(W/2,H*.47,0,W/2,H*.47,Math.hypot(W/2,H*.53));bgG.addColorStop(0,'#93303a');bgG.addColorStop(.14,'#6b2029');bgG.addColorStop(.32,'#3e1117');bgG.addColorStop(.58,'#1a0709');bgG.addColorStop(1,'#0c0304');
+    var bgG=x.createRadialGradient(W/2,H*.46,0,W/2,H*.46,Math.hypot(W,H)*.55);bgG.addColorStop(0,'#34121a');bgG.addColorStop(.55,'#1f0a10');bgG.addColorStop(1,'#0a0305');
     var TF=180,TT=TF+1250,TO=TT+240,TH=TO+460,T2=TH+1000,TC=T2+120,TCE=TC+520,LOOPS=3; // flick, conjure, open, hold, expand, close
     if(tipX===null){tipX=cx+r0;tipY=cy-r0;}
     var a0=Math.atan2(tipY-cy,tipX-cx),sx=cx+Math.cos(a0)*r0,sy=cy+Math.sin(a0)*r0;
