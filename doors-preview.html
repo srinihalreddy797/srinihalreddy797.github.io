@@ -284,9 +284,13 @@ section#work a:hover>:last-child{transform:perspective(600px) rotateY(-8deg) rot
 .door .room{background:#2a2016;overflow:hidden}
 .door .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:.0;transform:scale(1.12);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .door .room::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 55%,rgba(255,214,150,.55),rgba(255,190,110,.12) 55%,rgba(0,0,0,0) 80%);opacity:.0;transition:opacity .6s ease;mix-blend-mode:screen}
-.door .leaf{transform-origin:0 50%;transform:rotateY(0deg);transition:transform .9s cubic-bezier(.25,.8,.25,1);background:linear-gradient(90deg,#EDE5D6,#E6DCC9 85%,#d9cdb6);box-shadow:inset -3px 0 0 rgba(20,20,19,.12);backface-visibility:hidden;will-change:transform}
+.dcard{--l1:#EDE5D6;--l2:#E6DCC9;--l3:#d9cdb6;--lp:#8a7d68}
+.dcard:nth-child(1){--l1:#DC8A67;--l2:#CF7754;--l3:#B9623F;--lp:#97482C}
+.dcard:nth-child(2){--l1:#97A88A;--l2:#879A79;--l3:#738665;--lp:#4F6142}
+.dcard:nth-child(3){--l1:#7A3440;--l2:#6A2A35;--l3:#56202A;--lp:#3A121A}
+.door .leaf{transform-origin:0 50%;transform:rotateY(0deg);transition:transform .9s cubic-bezier(.25,.8,.25,1);background:linear-gradient(90deg,var(--l1),var(--l2) 85%,var(--l3));box-shadow:inset -3px 0 0 rgba(20,20,19,.12);backface-visibility:hidden;will-change:transform}
 .door .leaf svg{position:absolute;inset:0;width:100%;height:100%}
-.door .leaf .p{fill:none;stroke:#8a7d68;stroke-width:1.2}
+.door .leaf .p{fill:none;stroke:var(--lp);stroke-width:1.4}
 .door .leaf .h{fill:#C9A96E;stroke:#6b5530;stroke-width:1}
 .door .spill{position:absolute;left:-30px;right:-90px;bottom:-34px;height:70px;background:radial-gradient(ellipse 55% 50% at 45% 30%,rgba(255,206,140,.55),rgba(255,206,140,0) 70%);opacity:0;transition:opacity .6s ease;pointer-events:none;filter:blur(4px)}
 .dcard:hover .leaf,.dcard:focus-visible .leaf{transform:rotateY(28deg)}
@@ -314,8 +318,7 @@ section#work .dcard>*::before,section#work .dcard>*::after{content:none!importan
 /* night */
 html.night .door .frame .f{fill:#201D19;stroke:#EEE8DC}
 html.night .door .frame .i{stroke:#EEE8DC}
-html.night .door .leaf{background:linear-gradient(90deg,#2E2924,#29241F 85%,#221E1A);box-shadow:inset -3px 0 0 rgba(0,0,0,.35)}
-html.night .door .leaf .p{stroke:#6b6255}
+html.night .door .leaf{filter:brightness(.82) saturate(.95)}
 html.night .ddesc{color:var(--n-body)}html.night .ddate,html.night .dnum,html.night .dtech,html.night .dgh{color:var(--n-mute)}
 html.night .dcard{color:var(--n-ink)}
 html.night .doors{border-top-color:var(--n-line)}
