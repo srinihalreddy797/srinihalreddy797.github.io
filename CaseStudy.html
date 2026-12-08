@@ -24,7 +24,7 @@ div>section{animation:rise .8s ease .3s both}
 @media (prefers-reduced-motion:reduce){header>*,div>section{animation:none !important}div[aria-hidden]{display:none}}
 </style>
 
-<style>@view-transition{navigation:auto}::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}img[alt="Gate Pass dashboard"]{view-transition-name:gp-shot}</style><script>
+<style>@view-transition{navigation:auto}::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><script>
 /* Theme before first paint: saved choice wins; otherwise night from 7pm to 6am in the visitor's own time. */
 (function(){var t=null;try{t=localStorage.getItem('portfolio-theme')}catch(e){}
 var h=new Date().getHours();if(t==='night'||(!t&&(h>=19||h<6)))document.documentElement.classList.add('night');})();
