@@ -148,7 +148,12 @@ html.intro body>*:not(#pintro){opacity:0}
   background:#F3ECDD;background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1.4px);background-size:5px 5px;
   padding:4.5% 4.5% 0;box-sizing:border-box;box-shadow:0 2px 3px rgba(0,0,0,.35),0 26px 60px rgba(0,0,0,.6);will-change:transform}
 #pintro .pp .ph{position:relative;width:100%;aspect-ratio:1/1;background:#191612;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
-#pintro .pp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 38%;opacity:0;filter:brightness(.35) saturate(0) sepia(.6) blur(6px) contrast(.8)}
+#pintro .pp .ph .wash{position:absolute;inset:-12%;background:
+  radial-gradient(ellipse 48% 42% at 32% 36%,rgba(240,170,180,.95),rgba(240,170,180,0) 70%),
+  radial-gradient(ellipse 46% 44% at 70% 58%,rgba(150,210,180,.9),rgba(150,210,180,0) 70%),
+  radial-gradient(ellipse 40% 38% at 40% 78%,rgba(170,150,220,.85),rgba(170,150,220,0) 70%),
+  radial-gradient(ellipse 30% 26% at 76% 24%,rgba(250,220,170,.9),rgba(250,220,170,0) 70%),
+  #F7F1E6;opacity:0;filter:brightness(.35) saturate(0) sepia(.6) blur(6px) contrast(.8)}
 #pintro .pp .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,0) 42%);pointer-events:none}
 #pintro .pp .cap{display:flex;align-items:center;justify-content:center;height:calc(100% - 100% * 0)}
 #pintro .pp .capbox{height:min(92px,17vw,12vh);display:flex;align-items:center;justify-content:center}
@@ -871,10 +876,10 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
 (function(){
   var root=document.documentElement; if(!root.classList.contains('intro'))return;
   var o=document.createElement('div');o.id='pintro';o.setAttribute('aria-hidden','true');
-  o.innerHTML='<div class="pp"><i class="tape"></i><div class="ph"><img src="assets/about-portrait.jpg" alt=""></div><div class="capbox"><div class="nm"><b>S</b>rinihal Reddy</div></div></div>'+
+  o.innerHTML='<div class="pp"><i class="tape"></i><div class="ph"><i class="wash"></i></div><div class="capbox"><div class="nm"><b>S</b>rinihal Reddy</div></div></div>'+
     '<div class="skip"><span class="c">Click to skip</span><span class="t">Tap to skip</span></div>';
   document.body.appendChild(o);
-  var pp=o.querySelector('.pp'),img=o.querySelector('img'),nm=o.querySelector('.nm'),tape=o.querySelector('.tape');
+  var pp=o.querySelector('.pp'),img=o.querySelector('.wash'),nm=o.querySelector('.nm'),tape=o.querySelector('.tape');
   var done=false,anims=[];
   function A(el,kf,opt){var a=el.animate(kf,Object.assign({fill:'forwards'},opt));anims.push(a);return a;}
   function rewriteSig(){var h1=document.querySelector('h1.sig-write');if(h1){h1.classList.remove('sig-write');void h1.offsetWidth;h1.classList.add('sig-write');}}
