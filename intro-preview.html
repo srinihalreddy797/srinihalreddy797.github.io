@@ -135,7 +135,7 @@ html,body{overflow-x:clip}
   var force=/[?&]intro\b/.test(location.search);
   if(!force&&(seen||rm))return;
   var r=document.documentElement;r.classList.add('intro');
-  setTimeout(function(){r.classList.remove('intro')},7000);
+  setTimeout(function(){r.classList.remove("intro")},8000);
 })();
 </script>
 <style>
@@ -144,7 +144,7 @@ html.intro body>*:not(#pintro){opacity:0}
   background:radial-gradient(ellipse 75% 70% at 50% 46%,#221e19 0%,#17140f 55%,#0b0a08 100%)}
 #pintro::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#pintro .pp{position:absolute;left:50%;top:50%;width:min(380px,68vw,52vh);transform:translate(-50%,-50%) translateY(-120vh) rotate(-16deg);
+#pintro .pp{position:absolute;left:71%;top:50%;width:min(360px,30vw,52vh);transform:translate(-50%,-50%) translateY(-120vh) rotate(-16deg);
   background:#F3ECDD;background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1.4px);background-size:5px 5px;
   padding:4.5% 4.5% 1.5%;box-sizing:border-box;box-shadow:0 2px 3px rgba(0,0,0,.35),0 26px 60px rgba(0,0,0,.6);will-change:transform}
 #pintro .pp .ph{position:relative;width:100%;aspect-ratio:1/1;background:#191612;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
@@ -168,6 +168,20 @@ html.intro body>*:not(#pintro){opacity:0}
 #pintro.go .skip{opacity:0;transition:opacity .2s}
 #pintro .skip .t{display:none}
 @media (hover:none){#pintro .skip .c{display:none}#pintro .skip .t{display:inline}}
+
+/* left: name and about */
+#pintro .lt{position:absolute;left:clamp(28px,8vw,140px);top:50%;transform:translateY(-50%);width:min(560px,46vw);color:#F2EBDD}
+#pintro .big{font-size:clamp(44px,6.2vw,96px);color:#F2EBDD;padding:.55em .4em .15em .55em;margin:-.55em 0 0 -.55em}
+#pintro .rl{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#E8A9B5;margin:18px 0 0;opacity:0}
+#pintro .ab{font:400 clamp(14px,1.15vw,17px)/1.65 Inter,system-ui,sans-serif;color:#B8AE9F;margin:16px 0 0;max-width:460px;opacity:0}
+#pintro .ln{display:block;width:0;height:1.5px;background:#C9A96E;margin:22px 0 0}
+#pintro .cap2{font-size:min(30px,6vw,4.4vh)}
+@media (max-width:760px){
+  #pintro .lt{left:24px;right:24px;width:auto;top:9%;transform:none}
+  #pintro .big{font-size:clamp(38px,11vw,54px)}
+  #pintro .ab{font-size:13.5px}
+  #pintro .pp{left:50%;top:auto;bottom:7%;width:min(230px,58vw,36vh);transform:translate(-50%,0) translateY(-120vh) rotate(-16deg)}
+}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
@@ -872,55 +886,57 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
 })();
 </script>
 <script>
-/* Opening reveal (Polaroid): a print drops in, develops into a portrait, the name is written on it, and we go into the photo */
+/* Opening reveal (Polaroid): name and about on the left, a print drops in on the right and develops, then we go into it */
 (function(){
   var root=document.documentElement; if(!root.classList.contains('intro'))return;
   var o=document.createElement('div');o.id='pintro';o.setAttribute('aria-hidden','true');
-  o.innerHTML='<div class="pp"><i class="tape"></i><div class="ph"><i class="wash"></i></div><div class="capbox"><div class="nm"><b>S</b>rinihal Reddy</div></div></div>'+
+  o.innerHTML='<div class="lt"><div class="nm big"><b>S</b>rinihal Reddy</div><i class="ln"></i><div class="rl">AI / ML Engineer</div>'+
+    '<p class="ab">AI/ML Engineer and Developer building intelligent applications, from machine learning models to full-stack products. I work with LLMs, retrieval-augmented generation and clean, scalable web systems.</p></div>'+
+    '<div class="pp"><i class="tape"></i><div class="ph"><i class="wash"></i></div><div class="capbox"><div class="nm cap2">Hyderabad, 2026</div></div></div>'+
     '<div class="skip"><span class="c">Click to skip</span><span class="t">Tap to skip</span></div>';
   document.body.appendChild(o);
-  var pp=o.querySelector('.pp'),img=o.querySelector('.wash'),nm=o.querySelector('.nm'),tape=o.querySelector('.tape');
-  var done=false,anims=[];
-  function A(el,kf,opt){var a=el.animate(kf,Object.assign({fill:'forwards'},opt));anims.push(a);return a;}
+  var mob=matchMedia('(max-width:760px)').matches;
+  var pp=o.querySelector('.pp'),wash=o.querySelector('.wash'),big=o.querySelector('.big'),cap=o.querySelector('.cap2'),tape=o.querySelector('.tape'),lt=o.querySelector('.lt');
+  var ln=o.querySelector('.ln'),rl=o.querySelector('.rl'),ab=o.querySelector('.ab');
+  var done=false;
+  function A(el,kf,opt){return el.animate(kf,Object.assign({fill:'forwards'},opt));}
   function rewriteSig(){var h1=document.querySelector('h1.sig-write');if(h1){h1.classList.remove('sig-write');void h1.offsetWidth;h1.classList.add('sig-write');}}
-  function end(){
-    if(done)return;done=true;
-    try{localStorage.setItem('portfolio-intro-seen','1')}catch(e){}
-    root.classList.remove('intro');rewriteSig();
-    o.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=function(){o.remove()};
-  }
+  var base=mob?'translate(-50%,0)':'translate(-50%,-50%)';
   function goIn(){
-    if(done)return;
+    if(done||o.classList.contains('go'))return;
     o.classList.add('go');
     var ph=o.querySelector('.ph').getBoundingClientRect(),pr=pp.getBoundingClientRect();
     var s=Math.max(innerWidth/ph.width,innerHeight/ph.height)*1.15;
-    var cx=ph.left+ph.width/2-innerWidth/2, cy=ph.top+ph.height/2-innerHeight/2;
+    var dx=innerWidth/2-(ph.left+ph.width/2), dy=innerHeight/2-(ph.top+ph.height/2);
     pp.style.transformOrigin=(ph.left+ph.width/2-pr.left)+'px '+(ph.top+ph.height/2-pr.top)+'px';
     root.classList.remove('intro');rewriteSig();
-    A(pp,[{transform:getComputedStyle(pp).transform},{transform:'translate(-50%,-50%) translate('+(-cx)+'px,'+(-cy)+'px) rotate(0deg) scale('+s+')'}],{duration:1000,easing:'cubic-bezier(.6,0,.25,1)'});
-    A(img,[{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:1000});
-    A(o,[{background:getComputedStyle(o).background},{}],{duration:1});
+    A(lt,[{opacity:1,transform:getComputedStyle(lt).transform},{opacity:0,transform:(mob?'':'translateY(-50%) ')+'translateX(-40px)'}],{duration:450,easing:'ease-in'});
+    A(pp,[{transform:getComputedStyle(pp).transform},{transform:base+' translate('+dx+'px,'+dy+'px) rotate(0deg) scale('+s+')'}],{duration:1000,easing:'cubic-bezier(.6,0,.25,1)'});
     var fade=A(o,[{opacity:1},{opacity:1,offset:.55},{opacity:0}],{duration:1000,easing:'ease-in'});
     fade.onfinish=function(){done=true;try{localStorage.setItem('portfolio-intro-seen','1')}catch(e){}o.remove();};
   }
   function start(){
     o.classList.add('run');
-    /* 1 · drop in and settle */
-    A(pp,[{transform:'translate(-50%,-50%) translateY(-120vh) rotate(-16deg)'},
-          {transform:'translate(-50%,-50%) translateY(2%) rotate(-2deg)',offset:.78},
-          {transform:'translate(-50%,-50%) translateY(-1%) rotate(-4.5deg)',offset:.9},
-          {transform:'translate(-50%,-50%) rotate(-4deg)'}],{duration:900,easing:'cubic-bezier(.3,.7,.3,1)'});
-    A(tape,[{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:900});
-    /* 2 · develop */
-    A(img,[{opacity:0,filter:'brightness(.2) saturate(0) sepia(.6) blur(8px) contrast(.8)'},
-           {opacity:.55,filter:'brightness(.55) saturate(.2) sepia(.55) blur(4px) contrast(.85)',offset:.4},
-           {opacity:1,filter:'brightness(1) saturate(1) sepia(0) blur(0px) contrast(1)'}],{duration:1700,delay:1100,easing:'ease-out'});
-    /* 3 · name written on the strip */
-    A(nm,[{'--pw':'0%'},{'--pw':'118%'}],{duration:1300,delay:2300,easing:'cubic-bezier(.45,.05,.35,1)'});
-    setTimeout(goIn,4050);
+    /* left: name writes, line grows, role and about fade in */
+    A(big,[{'--pw':'0%'},{'--pw':'118%'}],{duration:1400,delay:200,easing:'cubic-bezier(.45,.05,.35,1)'});
+    A(ln,[{width:'0px'},{width:'120px'}],{duration:700,delay:1350,easing:'cubic-bezier(.2,.8,.2,1)'});
+    A(rl,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:600,delay:1550,easing:'ease-out'});
+    A(ab,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:700,delay:1850,easing:'ease-out'});
+    /* right: print drops in and settles */
+    A(pp,[{transform:base+' translateY(-120vh) rotate(-16deg)'},
+          {transform:base+' translateY(2%) rotate(-2deg)',offset:.78},
+          {transform:base+' translateY(-1%) rotate(-4.5deg)',offset:.9},
+          {transform:base+' rotate(-4deg)'}],{duration:900,delay:500,easing:'cubic-bezier(.3,.7,.3,1)'});
+    A(tape,[{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:900,delay:500});
+    /* develop, then handwrite the caption */
+    A(wash,[{opacity:0,filter:'brightness(.2) saturate(0) sepia(.6) blur(8px) contrast(.8)'},
+            {opacity:.55,filter:'brightness(.55) saturate(.2) sepia(.55) blur(4px) contrast(.85)',offset:.4},
+            {opacity:1,filter:'brightness(1) saturate(1) sepia(0) blur(0px) contrast(1)'}],{duration:1700,delay:1500,easing:'ease-out'});
+    A(cap,[{'--pw':'0%'},{'--pw':'118%'}],{duration:1000,delay:2900,easing:'cubic-bezier(.45,.05,.35,1)'});
+    setTimeout(goIn,5000);
   }
-  o.addEventListener('click',function(){if(!o.classList.contains('go'))goIn();});
-  addEventListener('keydown',function(){if(!o.classList.contains('go'))goIn();},{once:true});
+  o.addEventListener('click',goIn);
+  addEventListener('keydown',goIn,{once:true});
   var f=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('40px "Pinyon Script"'),document.fonts.load('40px "Meddon"')]):null;
   var started=false;function go(){if(!started){started=true;requestAnimationFrame(start);}}
   if(f)f.then(go,go);setTimeout(go,700);
