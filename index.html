@@ -150,8 +150,10 @@ html.intro{overflow:hidden}
 @keyframes ld-rise{from{transform:translateY(160px)}}
 #land .cl{animation:ld-drift 26s ease-in-out infinite alternate}
 @keyframes ld-drift{to{transform:translateX(60px)}}
-#land .wg{animation:ld-flap 1.2s ease-in-out infinite alternate}
-@keyframes ld-flap{to{transform:scaleY(.25)}}
+#land .wgn{animation:ld-fn 1.1s ease-in-out infinite alternate}
+#land .wgf{animation:ld-ff 1.1s ease-in-out infinite alternate}
+@keyframes ld-fn{to{transform:rotate(34deg)}}
+@keyframes ld-ff{to{transform:rotate(-30deg)}}
 #land .glide{animation:ld-glide 7s ease-in-out infinite alternate}
 @keyframes ld-glide{to{transform:translate(-40px,18px) rotate(-4deg)}}
 #land .flock{animation:ld-flock 24s linear infinite}
@@ -977,31 +979,29 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   });
 
   /* birds with separate primary feathers */
-  function bird(g,x,y,s,col,col2,dur,del,op){op=op||{};var wx=op.wx||1,wy=op.wy||1,fc=op.face||1,rot=op.rot||0;
+  function bird(g,x,y,s,col,col2,dur,del,op){op=op||{};var fc=op.face||1,rot=op.rot||0;
     var b=el('g',{transform:'translate('+x+' '+y+') rotate('+rot+') scale('+(s*fc)+' '+s+')'},g),gl=el('g',{'class':'glide'},b);
     if(dur)gl.style.animationDuration=dur+'s';
-    var W=[[0,0],[16,-14],[40,-38],[66,-60],[92,-78],[116,-90],[124,-94],[114,-82],[126,-84],[110,-72],[122,-72],[104,-62],[114,-58],[96,-50],[104,-44],[84,-38],[62,-24],[38,-10],[16,4]];
-    function wing(f,c){var w=el('g',{'class':'wg'},gl);w.style.transformOrigin='0px 0px';if(del)w.style.animationDelay=del+'s';
-      el('polygon',{points:pts(W.map(function(p){return [p[0]*f*wx,p[1]*wy]})),fill:c},w);
-      el('polyline',{points:pts([[4*f*wx,-2*wy],[30*f*wx,-22*wy],[60*f*wx,-44*wy]]),fill:'none',stroke:'#2a0d16','stroke-width':2,opacity:.35},w);}
-    wing(-1,col2);
-    el('path',{d:'M-44 2Q-52 -2 -58 2Q-52 6 -44 6Q-30 12 -8 10Q14 10 30 6L52 0L56 10L38 14Q16 18 -10 16Q-30 14 -44 6z',fill:col},gl);
-    el('path',{d:'M48 2L70 -6L74 2L70 10L74 16L52 12z',fill:col},gl);
-    wing(1,col);
+    function wing(rx,ry,d,c,cls){var p=el('g',{transform:'translate('+rx+' '+ry+')'},gl),w=el('g',{'class':cls},p);
+      w.style.animationDuration=(dur?dur/5:1.1)+'s';if(del)w.style.animationDelay=del+'s';
+      el('path',{d:d,fill:c,transform:'translate('+(-rx)+' '+(-ry)+')'},w);}
+    wing(12,0,'M30 -2C22 -30 10 -62 -12 -98L-18 -112L-10 -99L-30 -108L-16 -92L-40 -96L-21 -82L-43 -80L-22 -71L-38 -62L-22 -56L-18 -47L-12 -50L-8 -38L-3 -41L0 -28L5 -31L6 -16L-6 4Z',col2,'wgf');
+    el('path',{d:'M84 9L75 3C72 -5 62 -7 54 -2C38 -6 16 -6 -2 0C-14 4 -24 4 -32 2L-50 -6L-48 6L-58 10L-46 15L-50 24L-30 17C-12 24 8 26 26 22C44 18 58 18 66 15C72 14 78 12 84 9Z',fill:op.body||'#3E1420'},gl);
+    wing(30,2,'M10 6C30 -28 60 -70 94 -102L104 -118L99 -101L118 -110L104 -93L126 -97L107 -84L128 -82L107 -72L122 -63L100 -60L94 -52L88 -56L82 -44L75 -47L67 -33L60 -36L52 -20L45 -22L50 0Z',col,'wgn');
   }
   var bg1=layer(34);
-  bird(bg1,1184,374,.82,'#4a1828','#5a2230',7,.3,{wx:1,wy:1.15,face:-1,rot:12});
-  bird(bg1,912,384,.34,'#4a1828','#5a2230',5,.1,{wy:1.4,face:-1,rot:-8});
-  bird(bg1,800,475,.22,'#5a2230','#6b2d38',4,.5,{wy:1.4,rot:6});
-  bird(bg1,608,485,.2,'#5a2230','#6b2d38',4.5,.2,{wy:1.4,face:-1});
-  bird(bg1,416,505,.15,'#5a2230','#6b2d38',4,.7,{wy:1.4});
+  bird(bg1,1190,360,.95,'#4a1828','#5a2230',7,.3,{rot:12});
+  bird(bg1,912,390,.46,'#4a1828','#5a2230',5,.1,{rot:-8});
+  bird(bg1,800,480,.3,'#5a2230','#6b2d38',4,.5,{face:-1,rot:6});
+  bird(bg1,608,490,.27,'#5a2230','#6b2d38',4.5,.2,{});
+  bird(bg1,416,508,.2,'#5a2230','#6b2d38',4,.7,{face:-1});
 
   /* pop-outs: big cloud and birds overlapping the card edges */
   pop.setAttribute('viewBox','0 0 1600 1010');pop.setAttribute('preserveAspectRatio','xMidYMid slice');
   var pdefs=el('defs',{},pop);
   var pcl=el('g',{'class':'ly cl','data-d':14},pop);
   sv=pop;cloud(pcl,-48,8,2.2,0,1.2);
-  var pb=el('g',{'class':'ly','data-d':60},pop);bird(pb,1248,40,1.6,'#3E1420','#4f1c2b',7,0,{wx:.85,wy:1.45,face:-1,rot:15});
+  var pb=el('g',{'class':'ly','data-d':60},pop);bird(pb,1200,36,1.6,'#3E1420','#4f1c2b',7,0,{rot:15});
 
   var lys=[].slice.call(o.querySelectorAll('.ly')),done=false;
   function par(dx,dy){lys.forEach(function(l){var d=+l.getAttribute('data-d');l.style.transform='translate('+(-dx*d)+'px,'+(-dy*d*.4)+'px)';});}
