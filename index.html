@@ -156,9 +156,9 @@ html.intro{overflow:hidden}
 @keyframes ld-glide{to{transform:translate(-40px,18px) rotate(-4deg)}}
 #land .flock{animation:ld-flock 24s linear infinite}
 @keyframes ld-flock{from{transform:translate(-200px,60px)}to{transform:translate(1760px,-40px)}}
-#land .ld-t{position:absolute;left:0;right:0;top:26%;text-align:center;color:#FFF6EE;pointer-events:none;padding:0 16px;text-shadow:0 2px 30px rgba(150,50,40,.28)}
+#land .ld-t{position:absolute;left:0;right:0;top:33%;text-align:center;color:#FFF6EE;pointer-events:none;padding:0 16px;text-shadow:0 2px 30px rgba(150,50,40,.28)}
 #land .ld-s{font:400 clamp(38px,6vw,92px)/1.1 'Pinyon Script',cursive;opacity:0;animation:ld-fi 1.1s ease 1.3s forwards}
-#land .ld-b{font:800 clamp(28px,6.4vw,108px)/1 Montserrat,Inter,system-ui,sans-serif;letter-spacing:.02em;margin-top:4px;opacity:0;animation:ld-fi 1.1s ease 1.6s forwards}
+#land .ld-b{font:800 clamp(28px,6.4vw,108px)/1 Montserrat,Inter,system-ui,sans-serif;letter-spacing:.02em;margin:0;opacity:0;animation:ld-fi 1.1s ease 1.3s forwards}
 @keyframes ld-fi{to{opacity:1}}
 #land .ld-mono{position:absolute;left:clamp(16px,2.4vw,34px);top:clamp(12px,2vw,26px);font:400 clamp(26px,2.6vw,38px)/1 'Pinyon Script',cursive;color:#FFF6EE;opacity:0;animation:ld-fi 1s ease 1.8s forwards}
 #land .ld-links{position:absolute;right:clamp(16px,2.4vw,34px);bottom:clamp(12px,2vw,24px);display:flex;gap:18px;opacity:0;animation:ld-fi 1s ease 2s forwards}
@@ -167,7 +167,7 @@ html.intro{overflow:hidden}
 #land .ld-go{position:absolute;left:50%;bottom:clamp(14px,2.4vw,30px);transform:translateX(-50%);font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#FFE9DA;background:rgba(58,20,36,.45);border:1px solid rgba(255,233,218,.5);border-radius:999px;padding:12px 22px;white-space:nowrap;cursor:pointer;opacity:0;animation:ld-fi 1s ease 2.3s forwards}
 #land .ld-go:hover{background:rgba(58,20,36,.7)}
 #land .ld-go:focus-visible,#land .ld-links a:focus-visible{outline:2px solid #FFE9DA;outline-offset:3px}
-@media (max-width:640px){#land svg.ld-pop{display:none}#land .ld-links{left:0;right:0;justify-content:center;bottom:64px}}
+@media (max-width:640px){#land svg.ld-pop{display:none}#land .ld-b{font-size:8.2vw}#land .ld-links{left:0;right:0;justify-content:center;bottom:64px}}
 /* Heading ink-in */
 .ink-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ink-ch{display:inline-block;white-space:pre;opacity:0;filter:blur(5px);transform:translateY(.3em);color:#D97757;
@@ -896,7 +896,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   var o=document.createElement('div');o.id='land';o.setAttribute('role','dialog');o.setAttribute('aria-label','Welcome to Srinihal Reddy\'s portfolio');
   o.innerHTML='<div class="ld-card"><svg class="ls" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>'+
     '<div class="ld-mono" aria-hidden="true">SR</div>'+
-    '<div class="ld-t"><div class="ld-s">Srinihal Reddy</div><div class="ld-b">AI / ML ENGINEER</div></div>'+
+    '<div class="ld-t"><div class="ld-b">SRINIHAL REDDY</div></div>'+
     '<nav class="ld-links" aria-label="Profiles"><a href="https://github.com/srinihalreddy797" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/srinihal-reddy-karra-5565b8394" target="_blank" rel="noopener">LinkedIn</a></nav>'+
     '<button type="button" class="ld-go">Enter portfolio</button></div>'+
     '<svg class="ld-pop" aria-hidden="true"></svg>';
