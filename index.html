@@ -977,6 +977,42 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   setTimeout(function(){if(!done)o.querySelector('.fl-go').focus({preventScroll:true});},2300);
 })();
 </script>
+<style>
+/* Pencil sketches in the empty space either side of the hero */
+.hero-sk{position:absolute;z-index:1;pointer-events:none;width:clamp(120px,10vw,170px);display:none}
+.hero-sk svg{display:block;width:100%;height:auto;overflow:visible;filter:url(#hsk-graphite)}
+.hero-sk svg *{fill:none;stroke:#4a4642;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:hsk-draw 1.8s ease forwards}
+.hero-sk svg .ac{stroke:#B86A50}.hero-sk svg .ht{opacity:.4}
+.hero-sk .hsk-n{display:block;white-space:nowrap;margin-top:2px;font:500 clamp(15px,1.25vw,19px)/1.1 Caveat,'Segoe Print',cursive;color:#5a554f;opacity:0;animation:hsk-fade .8s ease forwards}
+@keyframes hsk-draw{to{stroke-dashoffset:0}}
+@keyframes hsk-fade{to{opacity:.85}}
+html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39A80}html.night .hero-sk .hsk-n{color:#d8cfc2}
+@media (min-width:1200px){.hero-sk{display:block}}
+@media (prefers-reduced-motion:reduce){.hero-sk svg *{animation:none;stroke-dashoffset:0}.hero-sk .hsk-n{animation:none;opacity:.85}}
+</style>
+<script>
+/* Pencil sketches either side of the hero: Charminar and RAG on the left, attention block and paper plane on the right */
+(function(){
+  var hd=document.querySelector('h1.sheen-text');hd=hd&&hd.parentElement;if(!hd)return;
+  if(getComputedStyle(hd).position==='static')hd.style.position='relative';
+  var side='calc(50% - 50vw + clamp(28px,4.5vw,90px))',d0=2.4;
+  var S=[
+   {pos:'left:'+side+';top:6%',rot:-4,note:'home, Hyderabad',d:0,svg:'<path d="M28 88V40M92 88V40M22 40H98M28 40V30M92 40V30M24 30H32M88 30H96M26 30V14L28 8L30 14V30M90 30V14L92 8L94 14V30" style="--l:420"/><path d="M42 88V62C42 52 50 46 60 46C70 46 78 52 78 62V88" class="ac" style="--l:140;animation-delay:.5s"/><path d="M34 54H40M80 54H86M34 66H40M80 66H86M14 88H106" class="ht" style="--l:140;animation-delay:.8s"/><path d="M50 40L60 34L70 40" style="--l:40;animation-delay:.7s"/>'},
+   {pos:'left:'+side+';top:56%',rot:3,note:'docs → vectors → LLM',d:.5,svg:'<path d="M8 26H30V58H8ZM12 34H26M12 40H26M12 46H22" style="--l:140"/><path d="M50 30C50 26 70 26 70 30V62C70 66 50 66 50 62ZM50 30C50 34 70 34 70 30M50 44C50 48 70 48 70 44" style="--l:180;animation-delay:.4s"/><rect x="88" y="30" width="26" height="28" rx="6" style="--l:110;animation-delay:.8s"/><path d="M95 44H107M101 38V50" class="ac" style="--l:30;animation-delay:1.1s"/><path d="M32 42H46M42 38L46 42L42 46M72 46H84M80 42L84 46L80 50" style="--l:60;animation-delay:1s"/>'},
+   {pos:'right:'+side+';top:9%',rot:4,note:'attention!',d:.9,svg:'<rect x="30" y="58" width="60" height="16" rx="3" style="--l:160"/><rect x="30" y="30" width="60" height="16" rx="3" style="--l:160;animation-delay:.3s"/><path d="M60 90V74M60 58V46M60 30V12M56 16L60 12L64 16" style="--l:80;animation-delay:.6s"/><path d="M30 66H18V38H30M90 38H102" class="ac" style="--l:80;animation-delay:.9s"/>'},
+   {pos:'right:'+side+';top:58%',rot:-5,note:'ship it',d:1.3,svg:'<path d="M14 52L104 18L76 82L60 60Z" style="--l:280"/><path d="M60 60L104 18M60 60V76L68 68" style="--l:100;animation-delay:.5s"/><path d="M12 70C26 76 30 88 46 86" class="ht" style="--l:60;stroke-dasharray:3 4;animation-delay:.9s"/>'}];
+  var defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hsk-graphite"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>';
+  hd.insertAdjacentHTML('beforeend',defs);
+  S.forEach(function(s){
+    var el=document.createElement('div');el.className='hero-sk';el.setAttribute('aria-hidden','true');el.style.cssText=s.pos+';transform:rotate('+s.rot+'deg)';
+    el.innerHTML='<svg viewBox="0 0 120 96">'+s.svg+'</svg><span class="hsk-n">'+s.note+'</span>';
+    /* offset every stroke and the note by this sketch's start time, after the name has written in */
+    [].forEach.call(el.querySelectorAll('svg *'),function(p){var m=/animation-delay:([\d.]+)s/.exec(p.getAttribute('style')||'');p.style.animationDelay=(d0+s.d+(m?+m[1]:0)).toFixed(2)+'s';});
+    el.querySelector('.hsk-n').style.animationDelay=(d0+s.d+1.4).toFixed(2)+'s';
+    hd.appendChild(el);
+  });
+})();
+</script>
 
 <script>
 /* Sun/moon toggle, placed at the right end of the top nav (or top-right if a page has no nav). */
