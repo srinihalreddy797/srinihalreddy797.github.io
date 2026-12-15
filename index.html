@@ -1029,10 +1029,22 @@ html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39
   if(!plane||!plane.animate)return;
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
   var note=plane.querySelector('.hsk-n');if(note)note.remove();
-  /* fly-by: enter from off-screen left, cross the top of the hero behind the name, leave off-screen right, repeat */
-  function land(){plane.classList.add('flying');var r=plane.getBoundingClientRect(),inL=r.right+40,outR=innerWidth-r.left+40,mid=(outR-inL)/2;
-    var a=plane.animate([{transform:'translate('+(-inL)+'px,70px) rotate(8deg)'},{transform:'translate('+mid+'px,-20px) rotate(-6deg)',offset:.5},{transform:'translate('+outR+'px,-90px) rotate(-14deg)'}],{duration:5200,easing:'cubic-bezier(.35,.05,.65,.95)',fill:'both'});
-    a.onfinish=function(){plane.classList.remove('flying');setTimeout(land,3500);};}
+  /* fly-by: enter from off-screen left, leave off-screen right, on a different flight path each pass.
+     The plane turns to face where it is heading (its nose sits about 21deg above the sketch's horizontal). */
+  var SHAPES=[
+    {ms:5200,f:function(t,L,W){return [L+W*t,40+70*Math.sin(Math.PI*3*t)-110*t];}},                       /* wave */
+    {ms:6200,f:function(t,L,W){var R=100,a=.38,b=.68,cx=L+W*.5,cy=110;                                      /* loop-the-loop */
+       if(t<a)return [L+(cx-L)*(t/a),150-40*(t/a)];
+       if(t>b){var k=(t-b)/(1-b);return [cx+(L+W-cx)*k,cy-90*k];}
+       var th=2*Math.PI*(t-a)/(b-a);return [cx+R*Math.sin(th),cy-R*(1-Math.cos(th))];}},
+    {ms:5400,f:function(t,L,W){return [L+W*t,-40+250*Math.sin(Math.PI*t)*(1-.35*t)-60*t];}},                /* swoop */
+    {ms:5600,f:function(t,L,W){return [L+W*t,90+48*Math.sin(Math.PI*5*t)-190*t];}}];                        /* zigzag glide */
+  var pass=0,anim=null;
+  function frames(sh,L,W){var k=[],N=72,e=.004;for(var i=0;i<=N;i++){var t=i/N,p=sh.f(t,L,W),q0=sh.f(Math.max(0,t-e),L,W),q1=sh.f(Math.min(1,t+e),L,W);
+      var ang=Math.atan2(q1[1]-q0[1],q1[0]-q0[0])*180/Math.PI+21;k.push({transform:'translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px) rotate('+ang.toFixed(1)+'deg)'});}return k;}
+  function land(){var sh=SHAPES[pass++%SHAPES.length];if(anim)anim.cancel();plane.style.transform='none';var r=plane.getBoundingClientRect();plane.classList.add('flying');var L=-(r.right+40),W=(innerWidth-r.left+40)-L;
+    var a=anim=plane.animate(frames(sh,L,W),{duration:sh.ms,easing:'linear',fill:'both'});
+    a.onfinish=function(){plane.classList.remove('flying');setTimeout(land,3200);};}
   /* start with the name: right away, or the moment the opening intro has gone */
   function begin(){setTimeout(land,d0*1000);}
   var h=document.documentElement;if(!h.classList.contains('intro'))begin();
