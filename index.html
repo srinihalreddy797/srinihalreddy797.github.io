@@ -991,15 +991,15 @@ html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39
 /* plane arrives already drawn and flies; steam rises; sketches wiggle on hover */
 .hero-sk.plane svg *{animation:none;stroke-dashoffset:0}
 .hero-sk.plane{opacity:0}
-.hero-sk.plane.flying,.hero-sk.plane.landed{opacity:1}
+.hero-sk.plane.flying{opacity:1}
+.hero-sk.plane svg{pointer-events:none}
 .hero-sk svg{pointer-events:auto;transition:transform .35s ease;cursor:default}
 .hero-sk:hover svg{transform:rotate(-6deg) scale(1.08)}
-.hero-sk.plane svg{cursor:pointer}
 .hero-sk.steaming .stm{stroke-dasharray:6 5;animation:hsk-steam 1.6s linear infinite}
 .hero-sk.steaming .stw{animation:hsk-sway 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes hsk-steam{from{stroke-dashoffset:0}to{stroke-dashoffset:-22}}
 @keyframes hsk-sway{to{transform:translateX(3px) skewX(-6deg)}}
-@media (prefers-reduced-motion:reduce){.hero-sk svg *{animation:none;stroke-dashoffset:0}.hero-sk .hsk-n{animation:none;opacity:.85}.hero-sk.plane{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero-sk svg *{animation:none;stroke-dashoffset:0}.hero-sk .hsk-n{animation:none;opacity:.85}}
 </style>
 <script>
 /* Pencil sketches on the right of the hero: paper plane top-right, coffee bottom-right, drawn alongside the name */
@@ -1028,16 +1028,11 @@ html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39
   });
   if(!plane||!plane.animate)return;
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
-  var note=plane.querySelector('.hsk-n'),busy=false,timer=null;note.style.animation='none';note.style.opacity=0;note.style.transition='opacity .6s ease';
-  /* fly in from the left edge of the screen to its spot at top-right */
-  function land(){busy=true;plane.classList.remove('landed');plane.classList.add('flying');var r=plane.getBoundingClientRect(),dx=r.right+40;
-    var a=plane.animate([{transform:'translate('+(-dx)+'px,70px) rotate(10deg)'},{transform:'translate('+(-dx*.45)+'px,-26px) rotate(-6deg)',offset:.6},{transform:'translate(0,0) rotate(-5deg)'}],{duration:2600,easing:'cubic-bezier(.25,.6,.3,1)',fill:'both'});
-    a.onfinish=function(){plane.classList.add('landed');plane.classList.remove('flying');note.style.opacity=.85;busy=false;timer=setTimeout(takeOff,7000);};}
-  /* take off to the right and leave, then come back in from the left */
-  function takeOff(){if(busy)return;busy=true;clearTimeout(timer);note.style.opacity=0;var r=plane.getBoundingClientRect(),dx=innerWidth-r.left+40;
-    var a=plane.animate([{transform:'translate(0,0) rotate(-5deg)'},{transform:'translate('+(dx*.4)+'px,-34px) rotate(-12deg)',offset:.5},{transform:'translate('+dx+'px,-110px) rotate(-16deg)'}],{duration:1700,easing:'cubic-bezier(.5,0,.75,.4)',fill:'both'});
-    a.onfinish=function(){plane.classList.remove('landed');setTimeout(land,900);};}
-  plane.querySelector('svg').addEventListener('click',function(){if(plane.classList.contains('landed'))takeOff();});
+  var note=plane.querySelector('.hsk-n');if(note)note.remove();
+  /* fly-by: enter from off-screen left, cross the top of the hero behind the name, leave off-screen right, repeat */
+  function land(){plane.classList.add('flying');var r=plane.getBoundingClientRect(),inL=r.right+40,outR=innerWidth-r.left+40,mid=(outR-inL)/2;
+    var a=plane.animate([{transform:'translate('+(-inL)+'px,70px) rotate(8deg)'},{transform:'translate('+mid+'px,-20px) rotate(-6deg)',offset:.5},{transform:'translate('+outR+'px,-90px) rotate(-14deg)'}],{duration:5200,easing:'cubic-bezier(.35,.05,.65,.95)',fill:'both'});
+    a.onfinish=function(){plane.classList.remove('flying');setTimeout(land,3500);};}
   /* start with the name: right away, or the moment the opening intro has gone */
   function begin(){setTimeout(land,d0*1000);}
   var h=document.documentElement;if(!h.classList.contains('intro'))begin();
