@@ -988,17 +988,31 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
 @keyframes hsk-fade{to{opacity:.85}}
 html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39A80}html.night .hero-sk .hsk-n{color:#d8cfc2}
 @media (min-width:1200px){.hero-sk{display:block}}
-@media (prefers-reduced-motion:reduce){.hero-sk svg *{animation:none;stroke-dashoffset:0}.hero-sk .hsk-n{animation:none;opacity:.85}}
+/* plane arrives already drawn and flies; steam rises; sketches wiggle on hover */
+.hero-sk.plane svg *{animation:none;stroke-dashoffset:0}
+.hero-sk.plane{opacity:0}
+.hero-sk.plane.flying,.hero-sk.plane.landed{opacity:1}
+.hero-sk svg{pointer-events:auto;transition:transform .35s ease;cursor:default}
+.hero-sk:hover svg{transform:rotate(-6deg) scale(1.08)}
+.hero-sk.plane svg{cursor:pointer}
+.hero-sk.steaming .stm{stroke-dasharray:6 5;animation:hsk-steam 1.6s linear infinite}
+.hero-sk.steaming .stw{animation:hsk-sway 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hsk-steam{from{stroke-dashoffset:0}to{stroke-dashoffset:-22}}
+@keyframes hsk-sway{to{transform:translateX(3px) skewX(-6deg)}}
+@media (prefers-reduced-motion:reduce){.hero-sk svg *{animation:none;stroke-dashoffset:0}.hero-sk .hsk-n{animation:none;opacity:.85}.hero-sk.plane{opacity:1}}
 </style>
 <script>
 /* Pencil sketches on the right of the hero: paper plane top-right, coffee bottom-right, drawn alongside the name */
 (function(){
   var hd=document.querySelector('h1.sheen-text');hd=hd&&hd.parentElement;if(!hd)return;
   if(getComputedStyle(hd).position==='static')hd.style.position='relative';
+  /* lift the hero text above the sketches so the plane flies behind the name, never over it */
+  [].forEach.call(hd.children,function(c){if(getComputedStyle(c).position==='static'){c.style.position='relative';c.style.zIndex='2';}});
   var side='calc(50% - 50vw + clamp(28px,4.5vw,90px))',d0=.35;
   var S=[
-   {pos:'right:'+side+';top:9%',rot:-5,note:'ship it',d:0,svg:'<path d="M14 52L104 18L76 82L60 60Z" style="--l:280"/><path d="M60 60L104 18M60 60V76L68 68" style="--l:100;animation-delay:.5s"/><path d="M12 70C26 76 30 88 46 86" class="ht" style="--l:60;stroke-dasharray:3 4;animation-delay:.9s"/>'},
-   {pos:'right:'+side+';top:58%',rot:4,note:'fuel',d:.2,svg:'<path d="M34 40H80V72C80 80 74 86 66 86H48C40 86 34 80 34 72Z" style="--l:200"/><path d="M80 48H88C94 48 94 64 88 64H80" style="--l:60;animation-delay:.4s"/><path d="M48 32C44 26 52 22 48 14M58 32C54 26 62 22 58 14M68 32C64 26 72 22 68 14" class="ht" style="--l:80;animation-delay:.7s"/><path d="M28 90H90" style="--l:70;animation-delay:.9s"/>'}];
+   {pos:'right:'+side+';top:9%',rot:-5,note:'ship it',d:0,kind:'plane',svg:'<path d="M14 52L104 18L76 82L60 60Z" style="--l:280"/><path d="M60 60L104 18M60 60V76L68 68" style="--l:100;animation-delay:.5s"/><path d="M12 70C26 76 30 88 46 86" class="ht" style="--l:60;stroke-dasharray:3 4;animation-delay:.9s"/>'},
+   {pos:'right:'+side+';top:58%',rot:4,note:'fuel',d:.2,kind:'cup',svg:'<path d="M34 40H80V72C80 80 74 86 66 86H48C40 86 34 80 34 72Z" style="--l:200"/><path d="M80 48H88C94 48 94 64 88 64H80" style="--l:60;animation-delay:.4s"/><g class="stw"><path d="M48 32C44 26 52 22 48 14" class="ht stm" style="--l:30;animation-delay:.7s"/><path d="M58 32C54 26 62 22 58 14" class="ht stm" style="--l:30;animation-delay:.8s"/><path d="M68 32C64 26 72 22 68 14" class="ht stm" style="--l:30;animation-delay:.9s"/></g><path d="M28 90H90" style="--l:70;animation-delay:.9s"/>'}];
+  var plane=null;
   var defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hsk-graphite"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>';
   hd.insertAdjacentHTML('beforeend',defs);
   S.forEach(function(s){
@@ -1007,8 +1021,27 @@ html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39
     /* offset every stroke and the note by this sketch's start time, after the name has written in */
     [].forEach.call(el.querySelectorAll('svg *'),function(p){var m=/animation-delay:([\d.]+)s/.exec(p.getAttribute('style')||'');p.style.animationDelay=(d0+s.d+(m?+m[1]:0)).toFixed(2)+'s';});
     el.querySelector('.hsk-n').style.animationDelay=(d0+s.d+1.2).toFixed(2)+'s';
+    if(s.kind)el.classList.add(s.kind);
     hd.appendChild(el);
+    if(s.kind==='cup')setTimeout(function(){el.classList.add('steaming');},(d0+s.d+2)*1000);
+    if(s.kind==='plane')plane=el;
   });
+  if(!plane||!plane.animate)return;
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
+  var note=plane.querySelector('.hsk-n'),busy=false,timer=null;note.style.animation='none';note.style.opacity=0;note.style.transition='opacity .6s ease';
+  /* fly in from the left edge of the screen to its spot at top-right */
+  function land(){busy=true;plane.classList.remove('landed');plane.classList.add('flying');var r=plane.getBoundingClientRect(),dx=r.right+40;
+    var a=plane.animate([{transform:'translate('+(-dx)+'px,70px) rotate(10deg)'},{transform:'translate('+(-dx*.45)+'px,-26px) rotate(-6deg)',offset:.6},{transform:'translate(0,0) rotate(-5deg)'}],{duration:2600,easing:'cubic-bezier(.25,.6,.3,1)',fill:'both'});
+    a.onfinish=function(){plane.classList.add('landed');plane.classList.remove('flying');note.style.opacity=.85;busy=false;timer=setTimeout(takeOff,7000);};}
+  /* take off to the right and leave, then come back in from the left */
+  function takeOff(){if(busy)return;busy=true;clearTimeout(timer);note.style.opacity=0;var r=plane.getBoundingClientRect(),dx=innerWidth-r.left+40;
+    var a=plane.animate([{transform:'translate(0,0) rotate(-5deg)'},{transform:'translate('+(dx*.4)+'px,-34px) rotate(-12deg)',offset:.5},{transform:'translate('+dx+'px,-110px) rotate(-16deg)'}],{duration:1700,easing:'cubic-bezier(.5,0,.75,.4)',fill:'both'});
+    a.onfinish=function(){plane.classList.remove('landed');setTimeout(land,900);};}
+  plane.querySelector('svg').addEventListener('click',function(){if(plane.classList.contains('landed'))takeOff();});
+  /* start with the name: right away, or the moment the opening intro has gone */
+  function begin(){setTimeout(land,d0*1000);}
+  var h=document.documentElement;if(!h.classList.contains('intro'))begin();
+  else{var mo=new MutationObserver(function(){if(!h.classList.contains('intro')){mo.disconnect();begin();}});mo.observe(h,{attributes:true,attributeFilter:['class']});}
 })();
 </script>
 
