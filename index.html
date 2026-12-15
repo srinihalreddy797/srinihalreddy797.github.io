@@ -991,16 +991,14 @@ html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39
 @media (prefers-reduced-motion:reduce){.hero-sk svg *{animation:none;stroke-dashoffset:0}.hero-sk .hsk-n{animation:none;opacity:.85}}
 </style>
 <script>
-/* Pencil sketches either side of the hero: Charminar and RAG on the left, attention block and paper plane on the right */
+/* Pencil sketches either side of the hero: coffee top-left, rocket top-right, drawn alongside the name */
 (function(){
   var hd=document.querySelector('h1.sheen-text');hd=hd&&hd.parentElement;if(!hd)return;
   if(getComputedStyle(hd).position==='static')hd.style.position='relative';
-  var side='calc(50% - 50vw + clamp(28px,4.5vw,90px))',d0=2.4;
+  var side='calc(50% - 50vw + clamp(28px,4.5vw,90px))',d0=.35;
   var S=[
-   {pos:'left:'+side+';top:6%',rot:-4,note:'home, Hyderabad',d:0,svg:'<path d="M28 88V40M92 88V40M22 40H98M28 40V30M92 40V30M24 30H32M88 30H96M26 30V14L28 8L30 14V30M90 30V14L92 8L94 14V30" style="--l:420"/><path d="M42 88V62C42 52 50 46 60 46C70 46 78 52 78 62V88" class="ac" style="--l:140;animation-delay:.5s"/><path d="M34 54H40M80 54H86M34 66H40M80 66H86M14 88H106" class="ht" style="--l:140;animation-delay:.8s"/><path d="M50 40L60 34L70 40" style="--l:40;animation-delay:.7s"/>'},
-   {pos:'left:'+side+';top:56%',rot:3,note:'docs → vectors → LLM',d:.5,svg:'<path d="M8 26H30V58H8ZM12 34H26M12 40H26M12 46H22" style="--l:140"/><path d="M50 30C50 26 70 26 70 30V62C70 66 50 66 50 62ZM50 30C50 34 70 34 70 30M50 44C50 48 70 48 70 44" style="--l:180;animation-delay:.4s"/><rect x="88" y="30" width="26" height="28" rx="6" style="--l:110;animation-delay:.8s"/><path d="M95 44H107M101 38V50" class="ac" style="--l:30;animation-delay:1.1s"/><path d="M32 42H46M42 38L46 42L42 46M72 46H84M80 42L84 46L80 50" style="--l:60;animation-delay:1s"/>'},
-   {pos:'right:'+side+';top:9%',rot:4,note:'attention!',d:.9,svg:'<rect x="30" y="58" width="60" height="16" rx="3" style="--l:160"/><rect x="30" y="30" width="60" height="16" rx="3" style="--l:160;animation-delay:.3s"/><path d="M60 90V74M60 58V46M60 30V12M56 16L60 12L64 16" style="--l:80;animation-delay:.6s"/><path d="M30 66H18V38H30M90 38H102" class="ac" style="--l:80;animation-delay:.9s"/>'},
-   {pos:'right:'+side+';top:58%',rot:-5,note:'ship it',d:1.3,svg:'<path d="M14 52L104 18L76 82L60 60Z" style="--l:280"/><path d="M60 60L104 18M60 60V76L68 68" style="--l:100;animation-delay:.5s"/><path d="M12 70C26 76 30 88 46 86" class="ht" style="--l:60;stroke-dasharray:3 4;animation-delay:.9s"/>'}];
+   {pos:'left:'+side+';top:9%',rot:-4,note:'fuel',d:0,svg:'<path d="M34 40H80V72C80 80 74 86 66 86H48C40 86 34 80 34 72Z" style="--l:200"/><path d="M80 48H88C94 48 94 64 88 64H80" style="--l:60;animation-delay:.4s"/><path d="M48 32C44 26 52 22 48 14M58 32C54 26 62 22 58 14M68 32C64 26 72 22 68 14" class="ht" style="--l:80;animation-delay:.7s"/><path d="M28 90H90" style="--l:70;animation-delay:.9s"/>'},
+   {pos:'right:'+side+';top:9%',rot:5,note:'launch day',d:.2,svg:'<path d="M60 8C74 20 78 40 74 62H46C42 40 46 20 60 8Z" style="--l:200"/><circle cx="60" cy="34" r="7" style="--l:50;animation-delay:.4s"/><path d="M46 52L34 66L46 64M74 52L86 66L74 64" style="--l:80;animation-delay:.6s"/><path d="M52 66C52 78 60 86 60 90C60 86 68 78 68 66" class="ac" style="--l:70;animation-delay:.9s"/>'}];
   var defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hsk-graphite"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>';
   hd.insertAdjacentHTML('beforeend',defs);
   S.forEach(function(s){
@@ -1008,7 +1006,7 @@ html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39
     el.innerHTML='<svg viewBox="0 0 120 96">'+s.svg+'</svg><span class="hsk-n">'+s.note+'</span>';
     /* offset every stroke and the note by this sketch's start time, after the name has written in */
     [].forEach.call(el.querySelectorAll('svg *'),function(p){var m=/animation-delay:([\d.]+)s/.exec(p.getAttribute('style')||'');p.style.animationDelay=(d0+s.d+(m?+m[1]:0)).toFixed(2)+'s';});
-    el.querySelector('.hsk-n').style.animationDelay=(d0+s.d+1.4).toFixed(2)+'s';
+    el.querySelector('.hsk-n').style.animationDelay=(d0+s.d+1.2).toFixed(2)+'s';
     hd.appendChild(el);
   });
 })();
