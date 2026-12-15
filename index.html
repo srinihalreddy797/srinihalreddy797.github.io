@@ -904,8 +904,8 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   var o=document.createElement('div');o.id='flap';o.setAttribute('role','dialog');o.setAttribute('aria-label','Srinihal Reddy, portfolio');
   o.innerHTML='<div class="fl-bar fl-top"><span>SR</span><span>PORTFOLIO 2026</span></div>'+
     '<div class="fl-pols">'+
-      '<a class="fl-p" href="CaseStudy.html" aria-label="Open Gate Pass" style="--x:-6.2;--y:-2.75;--mx:-4.7;--my:-5.1;--r:-10deg;--tape:#E8A9B5;--hx:calc(var(--t) * 1.6);--hy:calc(var(--t) * .8);--ox:calc(var(--t) * -.55);--oy:calc(var(--t) * -.3)"><span class="ph"><img src="assets/gatepass-dashboard.png" alt="" style="object-position:28% 30%"></span><span class="cp">Gate Pass</span></a>'+
-      '<a class="fl-p" href="Scroll.html" aria-label="Open MenuMind AI" style="--x:3.9;--y:-3.55;--mx:1.7;--my:-5.3;--r:9deg;--tape:#9FD3BC;--hx:calc(var(--t) * -1.6);--hy:calc(var(--t) * .6);--ox:calc(var(--t) * .55);--oy:calc(var(--t) * -.25)"><span class="ph"><img src="assets/menumind-hero.png" alt=""></span><span class="cp">MenuMind AI</span></a>'+
+      '<a class="fl-p" href="CaseStudy.html" aria-label="Open Gate Pass" style="--x:-6.2;--y:-2.75;--mx:-4.7;--my:-5.1;--r:-10deg;--tape:#E8A9B5;--hx:calc(var(--t) * 1.6);--hy:calc(var(--t) * .8);--ox:calc(var(--t) * -.55);--oy:calc(var(--t) * -.3)"><span class="ph"></span><span class="cp">Gate Pass</span></a>'+
+      '<a class="fl-p" href="Scroll.html" aria-label="Open MenuMind AI" style="--x:3.9;--y:-3.55;--mx:1.7;--my:-5.3;--r:9deg;--tape:#9FD3BC;--hx:calc(var(--t) * -1.6);--hy:calc(var(--t) * .6);--ox:calc(var(--t) * .55);--oy:calc(var(--t) * -.25)"><span class="ph"></span><span class="cp">MenuMind AI</span></a>'+
       '<a class="fl-p" href="#work" aria-label="Cluster AI, coming soon" style="--x:-5.3;--y:.3;--mx:-1.5;--my:2.5;--r:6deg;--tape:#BBA9E0;--hx:calc(var(--t) * 1);--hy:calc(var(--t) * -1.2);--ox:calc(var(--t) * -.3);--oy:calc(var(--t) * .45)"><span class="ph"></span><span class="cp">Cluster AI · soon</span></a>'+
       '<i class="fl-tape" style="left:calc(var(--t) * -3.5);top:calc(var(--t) * -1.62);background:#F6D3B8;transform:rotate(-16deg)"></i>'+
       '<i class="fl-tape" style="left:calc(var(--t) * 1.5);top:calc(var(--t) * 1.2);background:#E8A9B5;transform:rotate(12deg)"></i>'+
@@ -935,6 +935,10 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
     if(!settled&&!done)requestAnimationFrame(step);}
   requestAnimationFrame(step);
   var pols=[].slice.call(o.querySelectorAll('.fl-p'));
+  /* each visit: a fresh pastel for every photo, no two alike */
+  (function(){var P=['#F2C7CF','#BFE5D3','#D8CCEF','#F6D3B8','#F7E3A6','#BCD7F0','#F4B9A8','#CFE3B0','#E9C3E6'];
+    for(var i=P.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=P[i];P[i]=P[j];P[j]=x;}
+    pols.forEach(function(p,i){p.querySelector('.ph').style.background=P[i];});})();
   function showPols(){pols.forEach(function(p,i){setTimeout(function(){p.classList.add('in');},i*180);});setTimeout(function(){o.classList.add('deco');},650);}
   setTimeout(function(){if(!settled)showPols();},2600);
   pols.forEach(function(p){p.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var h=p.getAttribute('href');
