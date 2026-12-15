@@ -193,6 +193,24 @@ html.intro body>*:not(#flap),html.intro body>*:not(#flap) *{animation-play-state
 #flap.out .fl-p{transition:transform .6s cubic-bezier(.55,0,.75,.3),opacity .45s ease;opacity:0;transform:translate(var(--ox),var(--oy)) rotate(var(--r)) scale(.9)}
 #flap.out .fl-tape,#flap.out .fl-dd{opacity:0}
 @media (max-width:640px){#flap .fl-dd.wide{display:none}#flap .fl-p{left:calc(var(--t) * var(--mx));top:calc(var(--t) * var(--my))}}
+/* pencil sketches on the opening page: a paper plane flying across, a coffee cup with steam */
+#flap .fl-sk svg{display:block;width:100%;height:auto;overflow:visible;filter:url(#fl-graphite)}
+#flap .fl-sk svg *{fill:none;stroke:#4a4642;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#flap .fl-sk .ht{opacity:.4}
+#flap .fl-plane{position:absolute;left:0;top:0;width:calc(var(--t) * 1.9);z-index:2;opacity:0;pointer-events:none;will-change:transform}
+#flap .fl-plane.flying{opacity:1}
+#flap .fl-cup{position:absolute;left:calc(var(--t) * 4.9);top:calc(var(--t) * .45);width:calc(var(--t) * 1.6);z-index:2;pointer-events:none;transform:rotate(4deg)}
+#flap .fl-cup svg *{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+#flap.deco .fl-cup svg *{animation:fl-draw 1.6s ease forwards}
+#flap .fl-cup .fl-cn{display:block;text-align:center;font:600 calc(var(--t) * .3)/1 Caveat,'Segoe Print',cursive;color:#5a554f;opacity:0;transition:opacity .6s ease 1.4s}
+#flap.deco .fl-cup .fl-cn{opacity:.85}
+#flap .fl-cup.steaming .stm{stroke-dasharray:6 5;animation:fl-steam 1.6s linear infinite}
+#flap .fl-cup.steaming .stw{animation:fl-sway 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fl-draw{to{stroke-dashoffset:0}}
+@keyframes fl-steam{from{stroke-dashoffset:0}to{stroke-dashoffset:-22}}
+@keyframes fl-sway{to{transform:translateX(3px) skewX(-6deg)}}
+#flap.out .fl-plane,#flap.out .fl-cup{transition:opacity .4s ease;opacity:0}
+@media (max-width:640px){#flap .fl-cup{display:none}}
 /* Heading ink-in */
 .ink-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ink-ch{display:inline-block;white-space:pre;opacity:0;filter:blur(5px);transform:translateY(.3em);color:#D97757;
@@ -931,10 +949,13 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
       '<span class="fl-dd wide" style="left:calc(var(--t) * -2.2);top:calc(var(--t) * -2.6);transform:rotate(-6deg)">hi there!<svg width="56" height="34" viewBox="0 0 56 34" style="margin:2px 0 0 calc(var(--t) * 1.2)"><path d="M3 5C18 3 34 12 42 28" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round"/><path d="M34 25L43 30L45 20" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg></span>'+
       '<span class="fl-dd" style="left:calc(var(--t) * 1.2);top:calc(var(--t) * -2.9);font-size:calc(var(--t) * .5);color:#BBA9E0">✦</span>'+
       '<span class="fl-dd" style="left:calc(var(--t) * 1.75);top:calc(var(--t) * -2.35);font-size:calc(var(--t) * .3);color:#F6B898">✦</span>'+
+      '<span class="fl-sk fl-cup" aria-hidden="true"><svg viewBox="0 0 120 96"><path d="M34 40H80V72C80 80 74 86 66 86H48C40 86 34 80 34 72Z" style="--l:200"/><path d="M80 48H88C94 48 94 64 88 64H80" style="--l:60;animation-delay:.4s"/><g class="stw"><path d="M48 32C44 26 52 22 48 14" class="ht stm" style="--l:30;animation-delay:.7s"/><path d="M58 32C54 26 62 22 58 14" class="ht stm" style="--l:30;animation-delay:.8s"/><path d="M68 32C64 26 72 22 68 14" class="ht stm" style="--l:30;animation-delay:.9s"/></g><path d="M28 90H90" style="--l:70;animation-delay:.9s"/></svg><span class="fl-cn">fuel</span></span>'+
       '<span class="fl-dd wide" style="left:calc(var(--t) * 2.2);top:calc(var(--t) * 2.35);transform:rotate(-4deg)">tap a photo<br>to jump in ↙</span>'+
     '</div>'+
     '<div class="fl-mid" aria-hidden="true"><div class="fl-row"></div><div class="fl-row"></div><div class="fl-sub">AI · ML ENGINEER · HYDERABAD</div></div>'+
     '<div class="fl-bar fl-bot"><span><a href="https://github.com/srinihalreddy797" target="_blank" rel="noopener">GITHUB</a> · <a href="https://www.linkedin.com/in/srinihal-reddy-karra-5565b8394" target="_blank" rel="noopener">LINKEDIN</a></span><button type="button" class="fl-go">SCROLL TO ENTER</button></div>';
+  o.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fl-graphite"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>'+
+    '<span class="fl-sk fl-plane" aria-hidden="true"><svg viewBox="0 0 120 96"><path d="M14 52L104 18L76 82L60 60Z"/><path d="M60 60L104 18M60 60V76L68 68"/><path d="M12 70C26 76 30 88 46 86" class="ht" style="stroke-dasharray:3 4"/></svg></span>');
   var wp=document.createElement('div');wp.className='fl-wipe';wp.setAttribute('aria-hidden','true');o.appendChild(wp);
   document.body.appendChild(o);
   if(window.matchMedia&&matchMedia('(hover: none)').matches)o.querySelector('.fl-go').textContent='TAP TO ENTER';
@@ -956,7 +977,20 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   (function(){var P=['#F2C7CF','#BFE5D3','#D8CCEF','#F6D3B8','#F7E3A6','#BCD7F0','#F4B9A8','#CFE3B0','#E9C3E6'];
     for(var i=P.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=P[i];P[i]=P[j];P[j]=x;}
     pols.forEach(function(p,i){p.querySelector('.ph').style.background=P[i];});})();
-  function showPols(){pols.forEach(function(p,i){setTimeout(function(){p.classList.add('in');},i*180);});setTimeout(function(){o.classList.add('deco');},650);}
+  function showPols(){pols.forEach(function(p,i){setTimeout(function(){p.classList.add('in');},i*180);});setTimeout(function(){o.classList.add('deco');},650);setTimeout(function(){var c=o.querySelector('.fl-cup');if(c)c.classList.add('steaming');},2600);setTimeout(fly,300);}
+  /* the paper plane: enters off-screen left, crosses the screen behind the name, leaves off-screen right, a new curved path each pass */
+  var plane=o.querySelector('.fl-plane'),pass=0,anim=null;
+  var SHAPES=[
+    {ms:5200,f:function(t,L,W){return [L+W*t,40+70*Math.sin(Math.PI*3*t)-110*t];}},
+    {ms:6200,f:function(t,L,W){var R=100,a=.38,b=.68,cx=L+W*.5,cy=110;if(t<a)return [L+(cx-L)*(t/a),150-40*(t/a)];if(t>b){var k=(t-b)/(1-b);return [cx+(L+W-cx)*k,cy-90*k];}var th=2*Math.PI*(t-a)/(b-a);return [cx+R*Math.sin(th),cy-R*(1-Math.cos(th))];}},
+    {ms:5400,f:function(t,L,W){return [L+W*t,-40+250*Math.sin(Math.PI*t)*(1-.35*t)-60*t];}},
+    {ms:5600,f:function(t,L,W){return [L+W*t,90+48*Math.sin(Math.PI*5*t)-190*t];}}];
+  function fly(){if(done||!plane||!plane.animate)return;var sh=SHAPES[pass++%SHAPES.length];if(anim)anim.cancel();
+    var w=plane.getBoundingClientRect().width,L=-w-30,W=innerWidth+w+60,y0=innerHeight*.1,N=72,e=.004,k=[];
+    for(var i=0;i<=N;i++){var t=i/N,p=sh.f(t,L,W),q0=sh.f(Math.max(0,t-e),L,W),q1=sh.f(Math.min(1,t+e),L,W),ang=Math.atan2(q1[1]-q0[1],q1[0]-q0[0])*180/Math.PI+21;
+      k.push({transform:'translate('+p[0].toFixed(1)+'px,'+(p[1]+y0).toFixed(1)+'px) rotate('+ang.toFixed(1)+'deg)'});}
+    plane.classList.add('flying');anim=plane.animate(k,{duration:sh.ms,easing:'linear',fill:'both'});
+    anim.onfinish=function(){plane.classList.remove('flying');if(!done)setTimeout(fly,3200);};}
   pols.forEach(function(p){p.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var h=p.getAttribute('href');
     if(h.charAt(0)==='#'){enter(h);return;}
     if(done)return;done=true;try{localStorage.setItem('portfolio-intro-seen','1')}catch(err){}
@@ -975,80 +1009,6 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   addEventListener('keydown',function(e){if(done)return;var a=document.activeElement;if(a&&a.closest&&(a.closest('.fl-bot a')||a.closest('.fl-p'))){if(e.key==='Enter'&&a.closest('.fl-p')){e.preventDefault();a.click();}return;}
     if(e.key==='Enter'||e.key===' '||e.key==='Escape'||e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();enter();}});
   setTimeout(function(){if(!done)o.querySelector('.fl-go').focus({preventScroll:true});},2300);
-})();
-</script>
-<style>
-/* Pencil sketches in the empty space either side of the hero */
-.hero-sk{position:absolute;z-index:1;pointer-events:none;width:clamp(120px,10vw,170px);display:none}
-.hero-sk svg{display:block;width:100%;height:auto;overflow:visible;filter:url(#hsk-graphite)}
-.hero-sk svg *{fill:none;stroke:#4a4642;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:hsk-draw 1.8s ease forwards}
-.hero-sk svg .ac{stroke:#B86A50}.hero-sk svg .ht{opacity:.4}
-.hero-sk .hsk-n{display:block;white-space:nowrap;margin-top:2px;font:500 clamp(15px,1.25vw,19px)/1.1 Caveat,'Segoe Print',cursive;color:#5a554f;opacity:0;animation:hsk-fade .8s ease forwards}
-@keyframes hsk-draw{to{stroke-dashoffset:0}}
-@keyframes hsk-fade{to{opacity:.85}}
-html.night .hero-sk svg *{stroke:#cfc5b6}html.night .hero-sk svg .ac{stroke:#E39A80}html.night .hero-sk .hsk-n{color:#d8cfc2}
-@media (min-width:1200px){.hero-sk{display:block}}
-/* plane arrives already drawn and flies; steam rises; sketches wiggle on hover */
-.hero-sk.plane svg *{animation:none;stroke-dashoffset:0}
-.hero-sk.plane{opacity:0}
-.hero-sk.plane.flying{opacity:1}
-.hero-sk.plane svg{pointer-events:none}
-.hero-sk svg{pointer-events:auto;transition:transform .35s ease;cursor:default}
-.hero-sk:hover svg{transform:rotate(-6deg) scale(1.08)}
-.hero-sk.steaming .stm{stroke-dasharray:6 5;animation:hsk-steam 1.6s linear infinite}
-.hero-sk.steaming .stw{animation:hsk-sway 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes hsk-steam{from{stroke-dashoffset:0}to{stroke-dashoffset:-22}}
-@keyframes hsk-sway{to{transform:translateX(3px) skewX(-6deg)}}
-@media (prefers-reduced-motion:reduce){.hero-sk svg *{animation:none;stroke-dashoffset:0}.hero-sk .hsk-n{animation:none;opacity:.85}}
-</style>
-<script>
-/* Pencil sketches on the right of the hero: paper plane top-right, coffee bottom-right, drawn alongside the name */
-(function(){
-  var hd=document.querySelector('h1.sheen-text');hd=hd&&hd.parentElement;if(!hd)return;
-  if(getComputedStyle(hd).position==='static')hd.style.position='relative';
-  /* lift the hero text above the sketches so the plane flies behind the name, never over it */
-  [].forEach.call(hd.children,function(c){if(getComputedStyle(c).position==='static'){c.style.position='relative';c.style.zIndex='2';}});
-  var side='calc(50% - 50vw + clamp(28px,4.5vw,90px))',d0=.35;
-  var S=[
-   {pos:'right:'+side+';top:9%',rot:-5,note:'ship it',d:0,kind:'plane',svg:'<path d="M14 52L104 18L76 82L60 60Z" style="--l:280"/><path d="M60 60L104 18M60 60V76L68 68" style="--l:100;animation-delay:.5s"/><path d="M12 70C26 76 30 88 46 86" class="ht" style="--l:60;stroke-dasharray:3 4;animation-delay:.9s"/>'},
-   {pos:'right:'+side+';top:58%',rot:4,note:'fuel',d:.2,kind:'cup',svg:'<path d="M34 40H80V72C80 80 74 86 66 86H48C40 86 34 80 34 72Z" style="--l:200"/><path d="M80 48H88C94 48 94 64 88 64H80" style="--l:60;animation-delay:.4s"/><g class="stw"><path d="M48 32C44 26 52 22 48 14" class="ht stm" style="--l:30;animation-delay:.7s"/><path d="M58 32C54 26 62 22 58 14" class="ht stm" style="--l:30;animation-delay:.8s"/><path d="M68 32C64 26 72 22 68 14" class="ht stm" style="--l:30;animation-delay:.9s"/></g><path d="M28 90H90" style="--l:70;animation-delay:.9s"/>'}];
-  var plane=null;
-  var defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hsk-graphite"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>';
-  hd.insertAdjacentHTML('beforeend',defs);
-  S.forEach(function(s){
-    var el=document.createElement('div');el.className='hero-sk';el.setAttribute('aria-hidden','true');el.style.cssText=s.pos+';transform:rotate('+s.rot+'deg)';
-    el.innerHTML='<svg viewBox="0 0 120 96">'+s.svg+'</svg><span class="hsk-n">'+s.note+'</span>';
-    /* offset every stroke and the note by this sketch's start time, after the name has written in */
-    [].forEach.call(el.querySelectorAll('svg *'),function(p){var m=/animation-delay:([\d.]+)s/.exec(p.getAttribute('style')||'');p.style.animationDelay=(d0+s.d+(m?+m[1]:0)).toFixed(2)+'s';});
-    el.querySelector('.hsk-n').style.animationDelay=(d0+s.d+1.2).toFixed(2)+'s';
-    if(s.kind)el.classList.add(s.kind);
-    hd.appendChild(el);
-    if(s.kind==='cup')setTimeout(function(){el.classList.add('steaming');},(d0+s.d+2)*1000);
-    if(s.kind==='plane')plane=el;
-  });
-  if(!plane||!plane.animate)return;
-  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
-  var note=plane.querySelector('.hsk-n');if(note)note.remove();
-  /* fly-by: enter from off-screen left, leave off-screen right, on a different flight path each pass.
-     The plane turns to face where it is heading (its nose sits about 21deg above the sketch's horizontal). */
-  var SHAPES=[
-    {ms:5200,f:function(t,L,W){return [L+W*t,40+70*Math.sin(Math.PI*3*t)-110*t];}},                       /* wave */
-    {ms:6200,f:function(t,L,W){var R=100,a=.38,b=.68,cx=L+W*.5,cy=110;                                      /* loop-the-loop */
-       if(t<a)return [L+(cx-L)*(t/a),150-40*(t/a)];
-       if(t>b){var k=(t-b)/(1-b);return [cx+(L+W-cx)*k,cy-90*k];}
-       var th=2*Math.PI*(t-a)/(b-a);return [cx+R*Math.sin(th),cy-R*(1-Math.cos(th))];}},
-    {ms:5400,f:function(t,L,W){return [L+W*t,-40+250*Math.sin(Math.PI*t)*(1-.35*t)-60*t];}},                /* swoop */
-    {ms:5600,f:function(t,L,W){return [L+W*t,90+48*Math.sin(Math.PI*5*t)-190*t];}}];                        /* zigzag glide */
-  var pass=0,anim=null;
-  function frames(sh,L,W){var k=[],N=72,e=.004;for(var i=0;i<=N;i++){var t=i/N,p=sh.f(t,L,W),q0=sh.f(Math.max(0,t-e),L,W),q1=sh.f(Math.min(1,t+e),L,W);
-      var ang=Math.atan2(q1[1]-q0[1],q1[0]-q0[0])*180/Math.PI+21;k.push({transform:'translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px) rotate('+ang.toFixed(1)+'deg)'});}return k;}
-  function land(){var sh=SHAPES[pass++%SHAPES.length];if(anim)anim.cancel();plane.style.transform='none';var r=plane.getBoundingClientRect();plane.classList.add('flying');var L=-(r.right+40),W=(innerWidth-r.left+40)-L;
-    var a=anim=plane.animate(frames(sh,L,W),{duration:sh.ms,easing:'linear',fill:'both'});
-    a.onfinish=function(){plane.classList.remove('flying');setTimeout(land,3200);};}
-  /* start with the name: right away, or the moment the opening intro has gone */
-  function begin(){setTimeout(land,d0*1000);}
-  var h=document.documentElement;if(!h.classList.contains('intro'))begin();
-  else{var mo=new MutationObserver(function(){if(!h.classList.contains('intro')){mo.disconnect();begin();}});mo.observe(h,{attributes:true,attributeFilter:['class']});}
 })();
 </script>
 
