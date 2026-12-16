@@ -1067,7 +1067,7 @@ body>div[style*="max-width:1184px"]>header .hero-sk2{bottom:calc(50% - 232px)}
 <style>
 /* Watercolour continues up behind the navigation band (no white strip above the hero) */
 header .wash,header .wash2,header .flow-art{top:calc(-80px / var(--z,1))!important;height:calc(100% + 80px / var(--z,1))!important}
-body>div[style*="max-width:1184px"]>nav{position:relative;z-index:5}
+body>div[style*="max-width:1184px"]>nav{position:relative;z-index:5;min-height:36px;box-sizing:border-box}
 </style>
 <style>
 /* Floating capsule navigation once you scroll (same feel as the MenuMind header) */
@@ -1107,6 +1107,20 @@ html.night .cap-links a.cur:after{background:#E39A80}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting;});
     var cur=ids.filter(function(id){return vis[id];})[0];links.forEach(function(a,i){a.classList.toggle('cur',ids[i]===cur);if(ids[i]===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});},{rootMargin:'-40% 0px -55% 0px'});
     ids.forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});}
+})();
+</script>
+<script>
+/* Performance: the hero's watercolour washes use heavy SVG paint filters that the browser was redrawing on every frame
+   while the name and the page animated in. Turn each wash into an image, which is drawn once and then reused. */
+(function(){
+  [].forEach.call(document.querySelectorAll('header svg.wash,header svg.wash2'),function(sv){
+    var c=sv.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    var st=c.getAttribute('style')||'';c.removeAttribute('style');c.removeAttribute('class');c.setAttribute('width','1200');c.setAttribute('height','900');
+    var img=new Image();img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';img.className=sv.getAttribute('class');img.setAttribute('style',st);
+    img.style.objectFit='cover';img.style.maxWidth='none';
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
+    sv.parentNode.replaceChild(img,sv);
+  });
 })();
 </script>
 
