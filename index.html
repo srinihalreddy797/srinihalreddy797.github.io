@@ -76,6 +76,10 @@ html,body{overflow-x:clip}
   #snd,.snd{display:none!important}
 }
 </style>
+<style>
+/* Hero + About combined: hide the hero until the layout script has arranged it (only when JS runs) */
+html.js-draw body>div>header:not(.hx){visibility:hidden}
+</style>
 <meta name="description" content="AI/ML Engineer and Developer building intelligent applications, from machine learning models to full-stack products. I work with LLMs, retrieval-augmented generation and clean, scalable web systems."><link rel="canonical" href="https://srinihalreddy797.github.io/"><meta property="og:type" content="website"><meta property="og:site_name" content="Srinihal Reddy"><meta property="og:title" content="Srinihal Reddy · AI/ML Engineer"><meta property="og:description" content="AI/ML Engineer and Developer building intelligent applications, from machine learning models to full-stack products. I work with LLMs, retrieval-augmented generation and clean, scalable web systems."><meta property="og:url" content="https://srinihalreddy797.github.io/"><meta property="og:image" content="https://srinihalreddy797.github.io/assets/og-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Srinihal Reddy, AI/ML Engineer"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Srinihal Reddy · AI/ML Engineer"><meta name="twitter:description" content="AI/ML Engineer and Developer building intelligent applications, from machine learning models to full-stack products. I work with LLMs, retrieval-augmented generation and clean, scalable web systems."><meta name="twitter:image" content="https://srinihalreddy797.github.io/assets/og-share.jpg"><meta name="theme-color" content="#1f0a10"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231f0a10%27/%3E%3Ctext x=%2732%27 y=%2746%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-style=%27italic%27 font-size=%2740%27 fill=%27%23F2D8C8%27%3ES%3C/text%3E%3C/svg%3E"><script>
 /* Opening intro: split-flap name board. First visit only, skipped for reduced motion; ?intro shows it again. */
 (function(){
@@ -1121,6 +1125,63 @@ html.night .cap-links a.cur:after{background:#E39A80}
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
     sv.parentNode.replaceChild(img,sv);
   });
+})();
+</script>
+<style>
+/* ---------- Hero + About combined (split layout, portrait polaroid with sticky notes) ---------- */
+.hx-card{position:relative;z-index:2;width:min(100%,340px);justify-self:center;align-self:center}
+.hx-pol{position:relative;background:#FFFCF5;padding:14px 14px 54px;box-shadow:0 26px 50px -24px rgba(46,28,22,.55),0 0 0 1px rgba(183,138,105,.18);transform:rotate(2.5deg)}
+.hx-pol #about-art{height:360px!important;border-radius:2px!important}
+.hx-tape{position:absolute;top:-13px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(201,138,107,.72);transform:rotate(-4deg)}
+.hx-cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:500 25px/1 Caveat,'Segoe Print',cursive;color:#5a554f}
+.hx-note{position:absolute;width:128px;padding:13px 14px 15px;box-sizing:border-box;box-shadow:0 12px 24px -14px rgba(46,28,22,.55);z-index:3}
+.hx-note b{display:block;font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#7a6a58;margin-bottom:8px}
+.hx-note span{display:block;font:500 22px/1.05 Caveat,'Segoe Print',cursive;color:#3d3a36}
+.hx-n0{background:#EDD9B4;top:36px;right:-58px;transform:rotate(5deg)}
+.hx-n1{background:#D7DFC6;top:206px;right:-70px;transform:rotate(-4deg)}
+.hx-n2{background:#F0C9B4;bottom:-30px;right:-44px;transform:rotate(-5deg)}
+@media (min-width:900px){
+  body>div>header.hx{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:72px!important;row-gap:18px!important;justify-items:start;align-content:center}
+  header.hx>h1,header.hx>h1+span,header.hx>p,header.hx>.breathe-line,header.hx>.hx-btns{grid-column:1}
+  header.hx>h1{text-align:left!important;margin-left:0!important;margin-right:auto!important}
+  header.hx>p{text-align:left!important;max-width:580px!important;font-size:16px!important;line-height:1.7!important}
+  header.hx>.breathe-line{margin:0!important}
+  header.hx>.hx-btns{justify-content:flex-start!important}
+  header.hx>.hx-card{grid-column:2;grid-row:1 / span 5}
+  header.hx .hero-sk2{display:none!important}
+}
+@media (max-width:899px){
+  .hx-card{margin:28px auto 8px;width:min(78vw,300px)}
+  .hx-pol #about-art{height:300px!important}
+  .hx-note{width:112px;padding:10px 11px 12px}.hx-note span{font-size:19px}
+  .hx-n0{right:-22px;top:24px}.hx-n1{right:-28px;top:160px}.hx-n2{right:-18px;bottom:-26px}
+}
+@media (prefers-reduced-motion:reduce){header.hx>p span{animation:none!important}}
+</style>
+<script>
+/* Hero + About combined: the About text, portrait and facts move into the hero; the separate About section goes away */
+(function(){
+  var hd=document.querySelector('body>div>header'),ab=document.getElementById('about');
+  function done(){if(hd)hd.classList.add('hx');}
+  try{
+    if(!hd||!ab)return done();
+    var art=ab.querySelector('#about-art'),ap=ab.querySelector('p'),hp=hd.querySelector('p');
+    var btns=hd.querySelector('.breathe-line');btns=btns&&btns.nextElementSibling;if(btns)btns.classList.add('hx-btns');
+    /* the About paragraph replaces the short hero line, word by word like before */
+    if(ap&&hp){var words=ap.textContent.trim().split(/\s+/);hp.innerHTML='';
+      words.forEach(function(w,i){var s=document.createElement('span');s.style.cssText='display:inline-block;animation:wordIn .5s ease '+(0.3+i*0.022).toFixed(3)+'s both';s.textContent=w;hp.appendChild(s);hp.appendChild(document.createTextNode(' '));});}
+    /* facts (Study / Focus / Based) become sticky notes on the polaroid */
+    var facts=[];[].forEach.call(ab.querySelectorAll('div'),function(d){if(d.children.length===2&&!d.querySelector('div')){var k=d.children[0].textContent.trim(),v=d.children[1].textContent.trim();if(k&&v&&k.length<12)facts.push([k,v]);}});
+    var card=document.createElement('figure');card.className='hx-card';card.setAttribute('aria-label','Portrait and quick facts');card.style.margin='0';
+    var pol=document.createElement('div');pol.className='hx-pol';pol.innerHTML='<span class="hx-tape" aria-hidden="true"></span>';
+    if(art)pol.appendChild(art);
+    var cap=document.createElement('figcaption');cap.className='hx-cap';cap.textContent='that’s me';pol.appendChild(cap);card.appendChild(pol);
+    facts.slice(0,3).forEach(function(f,i){var n=document.createElement('div');n.className='hx-note hx-n'+i;n.innerHTML='<b></b><span></span>';n.firstChild.textContent=f[0];n.lastChild.textContent=f[1];card.appendChild(n);});
+    hd.appendChild(card);
+    /* the About link now lands on the hero */
+    ab.removeAttribute('id');ab.style.display='none';hd.id='about';
+  }catch(e){}
+  done();
 })();
 </script>
 
