@@ -137,7 +137,7 @@ html,body{overflow-x:clip}
   document.documentElement.classList.add('intro');
 })();
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&family=Special+Elite&family=Montserrat:wght@600&display=swap" rel="stylesheet">
 <style>
 html.intro{overflow:hidden}
 html.intro,html.intro body{background:#141413!important}
@@ -211,6 +211,13 @@ html.intro body>*:not(#flap),html.intro body>*:not(#flap) *{animation-play-state
 @keyframes fl-sway{to{transform:translateX(3px) skewX(-6deg)}}
 #flap.out .fl-plane,#flap.out .fl-cup{transition:opacity .4s ease;opacity:0}
 @media (max-width:640px){#flap .fl-cup{display:none}}
+/* name as typewriter letters on paper tiles, struck in one key at a time */
+#flap .fl-t{font:400 calc(var(--t) * .86)/1 'Special Elite','Courier New',monospace;color:#2a2622;background:#FBF6EA;border-radius:calc(var(--t) * .03);
+  box-shadow:0 calc(var(--t) * .04) calc(var(--t) * .12) rgba(80,60,30,.2),inset 0 0 0 1px rgba(120,100,70,.06);transition:none;opacity:0;transform:rotate(var(--r,0deg))}
+#flap .fl-t:before,#flap .fl-t:after{display:none}
+#flap .fl-t.in{opacity:1;transform:rotate(var(--r,0deg));animation:fl-strike .3s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:var(--d,0s)}
+@keyframes fl-strike{0%{opacity:0;transform:translateY(calc(var(--t) * -.16)) scale(1.15) rotate(var(--r,0deg))}60%{opacity:1;transform:translateY(calc(var(--t) * .04)) scale(.96) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+#flap.out .fl-t.in{animation:none;transition:transform .55s cubic-bezier(.55,0,.75,.3),opacity .45s ease;transform:perspective(400px) rotateX(-95deg);opacity:0}
 /* Heading ink-in */
 .ink-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ink-ch{display:inline-block;white-space:pre;opacity:0;filter:blur(5px);transform:translateY(.3em);color:#D97757;
@@ -959,17 +966,17 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   var wp=document.createElement('div');wp.className='fl-wipe';wp.setAttribute('aria-hidden','true');o.appendChild(wp);
   document.body.appendChild(o);
   if(window.matchMedia&&matchMedia('(hover: none)').matches)o.querySelector('.fl-go').textContent='TAP TO ENTER';
-  var AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',pal=['#D9A07E','#E6CFA6','#B7C29A','#CDA58A','#E8D9BE'],words=['SRINIHAL','REDDY'],tiles=[],k=0;
+  var lastD=0,AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',pal=['#D9A07E','#E6CFA6','#B7C29A','#CDA58A','#E8D9BE'],words=['SRINIHAL','REDDY'],tiles=[],k=0;
   [].forEach.call(o.querySelectorAll('.fl-row'),function(row,r){
-    for(var i=0;i<words[r].length;i++){var t=document.createElement('div');t.className='fl-t';t.style.background=pal[k%4];var s=document.createElement('span');t.appendChild(s);row.appendChild(t);
-      s.textContent=words[r][i];t.style.transitionDelay=(.55+k*.08).toFixed(2)+'s';tiles.push({el:t,sp:s,ch:words[r][i]});k++;}
+    for(var i=0;i<words[r].length;i++){var t=document.createElement('div');t.className='fl-t';t.style.setProperty('--r',((((k*37)%5)-2)*.8).toFixed(1)+'deg');var s=document.createElement('span');t.appendChild(s);row.appendChild(t);
+      s.textContent=words[r][i];lastD=.5+k*.12+((k*53)%5)*.014+(r?.28:0);t.style.setProperty('--d',lastD.toFixed(2)+'s');tiles.push({el:t,sp:s,ch:words[r][i]});k++;}
   });
   var done=false,settled=false;
   /* reveal like a project page: dark panel wipes away, then the tiles rise in one by one */
   function go(){if(o.classList.contains('go'))return;o.classList.add('go');tiles.forEach(function(x){x.el.classList.add('in');});
-    setTimeout(function(){if(!settled&&!done){settled=true;showPols();}},.55e3+tiles.length*80+700);}
-  /* start once the tile font is ready (at most 0.7s wait), so letters never jump mid-animation */
-  var fontReady=(document.fonts&&document.fonts.load)?document.fonts.load('700 40px "Roboto Mono"'):Promise.resolve();
+    setTimeout(function(){if(!settled&&!done){settled=true;showPols();}},(lastD+.5)*1000);}
+  /* start once the typewriter font is ready (at most 0.7s wait), so letters never jump mid-animation */
+  var fontReady=(document.fonts&&document.fonts.load)?document.fonts.load('400 40px "Special Elite"'):Promise.resolve();
   Promise.race([fontReady,new Promise(function(r){setTimeout(r,700);})]).then(null,function(){}).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go);});});
   function rewriteSig(){var h1=document.querySelector('h1.sig-write');if(h1){h1.classList.remove('sig-write');void h1.offsetWidth;h1.classList.add('sig-write');}}
   var pols=[].slice.call(o.querySelectorAll('.fl-p'));
