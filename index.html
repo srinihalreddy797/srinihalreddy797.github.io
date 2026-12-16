@@ -144,7 +144,7 @@ html.intro,html.intro body{background:#141413!important}
 /* while the intro is up, the homepage underneath is hidden and its effects paused, so the intro gets the whole frame budget */
 html.intro body>*:not(#flap){visibility:hidden}
 html.intro body>*:not(#flap),html.intro body>*:not(#flap) *{animation-play-state:paused!important}
-#flap{position:fixed;inset:0;z-index:9999;background:#F7F2E8;color:#1a1a18;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+#flap{position:fixed;inset:0;z-index:9999;background:#F3EDE3;color:#2b2018;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
   --t:min(9.6vw,88px,calc((100vh - 220px) / 3.4))}
 #flap .fl-bar{animation-play-state:paused!important;position:absolute;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);display:flex;justify-content:space-between;align-items:center;font:600 11px/1 Montserrat,Inter,system-ui,sans-serif;letter-spacing:.24em;color:#1a1a18;opacity:0;animation:fl-fi .8s ease .2s forwards}
 #flap .fl-top{top:clamp(18px,3vh,30px)}
@@ -156,7 +156,7 @@ html.intro body>*:not(#flap),html.intro body>*:not(#flap) *{animation-play-state
 #flap .fl-go:focus-visible,#flap .fl-bot a:focus-visible{outline:2px solid #D97757;outline-offset:3px}
 #flap .fl-mid{display:flex;flex-direction:column;align-items:center;gap:calc(var(--t) * .12)}
 #flap .fl-row{display:flex;gap:calc(var(--t) * .09)}
-#flap .fl-t{position:relative;width:var(--t);height:calc(var(--t) * 1.42);border-radius:calc(var(--t) * .07);display:flex;align-items:center;justify-content:center;font:700 calc(var(--t) * .86)/1 'Roboto Mono',ui-monospace,monospace;color:#1a1a18;
+#flap .fl-t{position:relative;width:var(--t);height:calc(var(--t) * 1.42);border-radius:calc(var(--t) * .07);display:flex;align-items:center;justify-content:center;font:700 calc(var(--t) * .86)/1 'Roboto Mono',ui-monospace,monospace;color:#2b2018;
   box-shadow:0 calc(var(--t) * .08) calc(var(--t) * .18) rgba(60,40,30,.14),inset 0 -2px 0 rgba(0,0,0,.05);overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;will-change:transform,opacity}
 #flap .fl-t.in{opacity:1;transform:none}
 #flap .fl-t:before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:rgba(255,255,255,.18);pointer-events:none}
@@ -941,14 +941,14 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   var o=document.createElement('div');o.id='flap';o.setAttribute('role','dialog');o.setAttribute('aria-label','Srinihal Reddy, portfolio');
   o.innerHTML='<div class="fl-bar fl-top"><span>SR</span><span>PORTFOLIO 2026</span></div>'+
     '<div class="fl-pols">'+
-      '<a class="fl-p" href="CaseStudy.html" aria-label="Open Gate Pass" style="--x:-6.2;--y:-2.75;--mx:-4.7;--my:-5.1;--r:-10deg;--tape:#E8A9B5;--hx:calc(var(--t) * 1.6);--hy:calc(var(--t) * .8);--ox:calc(var(--t) * -.55);--oy:calc(var(--t) * -.3)"><span class="ph"></span><span class="cp">Gate Pass</span></a>'+
-      '<a class="fl-p" href="Scroll.html" aria-label="Open MenuMind AI" style="--x:3.9;--y:-3.55;--mx:1.7;--my:-5.3;--r:9deg;--tape:#9FD3BC;--hx:calc(var(--t) * -1.6);--hy:calc(var(--t) * .6);--ox:calc(var(--t) * .55);--oy:calc(var(--t) * -.25)"><span class="ph"></span><span class="cp">MenuMind AI</span></a>'+
-      '<a class="fl-p" href="#work" aria-label="Cluster AI, coming soon" style="--x:-5.3;--y:.3;--mx:-1.5;--my:2.5;--r:6deg;--tape:#BBA9E0;--hx:calc(var(--t) * 1);--hy:calc(var(--t) * -1.2);--ox:calc(var(--t) * -.3);--oy:calc(var(--t) * .45)"><span class="ph"></span><span class="cp">Cluster AI · soon</span></a>'+
-      '<i class="fl-tape" style="left:calc(var(--t) * -3.5);top:calc(var(--t) * -1.62);background:#F6D3B8;transform:rotate(-16deg)"></i>'+
-      '<i class="fl-tape" style="left:calc(var(--t) * 1.5);top:calc(var(--t) * 1.2);background:#E8A9B5;transform:rotate(12deg)"></i>'+
+      '<a class="fl-p" href="CaseStudy.html" aria-label="Open Gate Pass" style="--x:-6.2;--y:-2.75;--mx:-4.7;--my:-5.1;--r:-10deg;--tape:#C9926E;--hx:calc(var(--t) * 1.6);--hy:calc(var(--t) * .8);--ox:calc(var(--t) * -.55);--oy:calc(var(--t) * -.3)"><span class="ph"></span><span class="cp">Gate Pass</span></a>'+
+      '<a class="fl-p" href="Scroll.html" aria-label="Open MenuMind AI" style="--x:3.9;--y:-3.55;--mx:1.7;--my:-5.3;--r:9deg;--tape:#A9B48A;--hx:calc(var(--t) * -1.6);--hy:calc(var(--t) * .6);--ox:calc(var(--t) * .55);--oy:calc(var(--t) * -.25)"><span class="ph"></span><span class="cp">MenuMind AI</span></a>'+
+      '<a class="fl-p" href="#work" aria-label="Cluster AI, coming soon" style="--x:-5.3;--y:.3;--mx:-1.5;--my:2.5;--r:6deg;--tape:#D8C29A;--hx:calc(var(--t) * 1);--hy:calc(var(--t) * -1.2);--ox:calc(var(--t) * -.3);--oy:calc(var(--t) * .45)"><span class="ph"></span><span class="cp">Cluster AI · soon</span></a>'+
+      '<i class="fl-tape" style="left:calc(var(--t) * -3.5);top:calc(var(--t) * -1.62);background:#D8C29A;transform:rotate(-16deg)"></i>'+
+      '<i class="fl-tape" style="left:calc(var(--t) * 1.5);top:calc(var(--t) * 1.2);background:#C9926E;transform:rotate(12deg)"></i>'+
       '<span class="fl-dd wide" style="left:calc(var(--t) * -2.2);top:calc(var(--t) * -2.6);transform:rotate(-6deg)">hi there!<svg width="56" height="34" viewBox="0 0 56 34" style="margin:2px 0 0 calc(var(--t) * 1.2)"><path d="M3 5C18 3 34 12 42 28" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round"/><path d="M34 25L43 30L45 20" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg></span>'+
-      '<span class="fl-dd" style="left:calc(var(--t) * 1.2);top:calc(var(--t) * -2.9);font-size:calc(var(--t) * .5);color:#BBA9E0">✦</span>'+
-      '<span class="fl-dd" style="left:calc(var(--t) * 1.75);top:calc(var(--t) * -2.35);font-size:calc(var(--t) * .3);color:#F6B898">✦</span>'+
+      '<span class="fl-dd" style="left:calc(var(--t) * 1.2);top:calc(var(--t) * -2.9);font-size:calc(var(--t) * .5);color:#A8B58C">✦</span>'+
+      '<span class="fl-dd" style="left:calc(var(--t) * 1.75);top:calc(var(--t) * -2.35);font-size:calc(var(--t) * .3);color:#D9A07E">✦</span>'+
       '<span class="fl-sk fl-cup" aria-hidden="true"><svg viewBox="0 0 120 96"><path d="M34 40H80V72C80 80 74 86 66 86H48C40 86 34 80 34 72Z" style="--l:200"/><path d="M80 48H88C94 48 94 64 88 64H80" style="--l:60;animation-delay:.4s"/><g class="stw"><path d="M48 32C44 26 52 22 48 14" class="ht stm" style="--l:30;animation-delay:.7s"/><path d="M58 32C54 26 62 22 58 14" class="ht stm" style="--l:30;animation-delay:.8s"/><path d="M68 32C64 26 72 22 68 14" class="ht stm" style="--l:30;animation-delay:.9s"/></g><path d="M28 90H90" style="--l:70;animation-delay:.9s"/></svg><span class="fl-cn">fuel</span></span>'+
       '<span class="fl-dd wide" style="left:calc(var(--t) * 2.2);top:calc(var(--t) * 2.35);transform:rotate(-4deg)">tap a photo<br>to jump in ↙</span>'+
     '</div>'+
@@ -959,7 +959,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   var wp=document.createElement('div');wp.className='fl-wipe';wp.setAttribute('aria-hidden','true');o.appendChild(wp);
   document.body.appendChild(o);
   if(window.matchMedia&&matchMedia('(hover: none)').matches)o.querySelector('.fl-go').textContent='TAP TO ENTER';
-  var AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',pal=['#F2C7CF','#BFE5D3','#D8CCEF','#F6D3B8'],words=['SRINIHAL','REDDY'],tiles=[],k=0;
+  var AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',pal=['#D9A07E','#E6CFA6','#B7C29A','#CDA58A','#E8D9BE'],words=['SRINIHAL','REDDY'],tiles=[],k=0;
   [].forEach.call(o.querySelectorAll('.fl-row'),function(row,r){
     for(var i=0;i<words[r].length;i++){var t=document.createElement('div');t.className='fl-t';t.style.background=pal[k%4];var s=document.createElement('span');t.appendChild(s);row.appendChild(t);
       s.textContent=words[r][i];t.style.transitionDelay=(.55+k*.08).toFixed(2)+'s';tiles.push({el:t,sp:s,ch:words[r][i]});k++;}
@@ -974,7 +974,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   function rewriteSig(){var h1=document.querySelector('h1.sig-write');if(h1){h1.classList.remove('sig-write');void h1.offsetWidth;h1.classList.add('sig-write');}}
   var pols=[].slice.call(o.querySelectorAll('.fl-p'));
   /* each visit: a fresh pastel for every photo, no two alike */
-  (function(){var P=['#F2C7CF','#BFE5D3','#D8CCEF','#F6D3B8','#F7E3A6','#BCD7F0','#F4B9A8','#CFE3B0','#E9C3E6'];
+  (function(){var P=['#D9A07E','#E6CFA6','#B7C29A','#CDA58A','#E8D9BE','#C9B79C','#A8B58C','#DDB892','#BFA58A'];
     for(var i=P.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=P[i];P[i]=P[j];P[j]=x;}
     pols.forEach(function(p,i){p.querySelector('.ph').style.background=P[i];});})();
   function showPols(){pols.forEach(function(p,i){setTimeout(function(){p.classList.add('in');},i*180);});setTimeout(function(){o.classList.add('deco');},650);setTimeout(function(){var c=o.querySelector('.fl-cup');if(c)c.classList.add('steaming');},2600);setTimeout(fly,300);}
