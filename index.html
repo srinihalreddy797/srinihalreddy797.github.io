@@ -1103,6 +1103,18 @@ header .flow-art{left:calc(50% - 50vw / var(--z,1))!important;right:auto!importa
 /* Hero paper grain covers the whole width, so there is no darker boxed panel with pale strips either side */
 [].forEach.call(document.querySelectorAll('header .wash rect,header .wash2 rect'),function(r){r.setAttribute('x','-700');r.setAttribute('y','-500');r.setAttribute('width','2600');r.setAttribute('height','1900');});
 </script>
+<style>
+/* Hero fit: ~80px nav band, hero fills the rest of the first screen, art covers the hero exactly.
+   Lengths inside the page wrapper are divided by --z (the wide-screen zoom) so the real sizes on screen stay exact. */
+body>div[style*="max-width:1184px"]{padding-top:calc((80px / var(--z,1) - 36px) / 2)!important}
+body>div[style*="max-width:1184px"]>header{margin-top:calc(-72px + (80px / var(--z,1) - 36px) / 2);min-height:calc((100svh - 80px) / var(--z,1));box-sizing:border-box;justify-content:center;padding-block:clamp(24px,4svh,48px)}
+header .wash,header .wash2{top:0!important;height:100%!important}
+header .flow-art{top:0!important;bottom:auto!important;height:100%!important}
+</style>
+<style>
+/* keep the notebook and plant level with the buttons now that the hero content is vertically centred */
+body>div[style*="max-width:1184px"]>header .hero-sk2{bottom:calc(50% - 232px)}
+</style>
 
 <script>
 /* Sun/moon toggle, placed at the right end of the top nav (or top-right if a page has no nav). */
