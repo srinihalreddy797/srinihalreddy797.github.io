@@ -234,7 +234,7 @@ html.intro body>*:not(#flap),html.intro body>*:not(#flap) *{animation-play-state
 @media (max-width:640px){#flap .fl-dw{display:none}}
 /* sketches appear at once, fully drawn, with the polaroids (no stroke-by-stroke drawing) */
 #flap .fl-cup svg *,#flap .fl-dw svg *{stroke-dashoffset:0!important;animation:none!important}
-#flap .fl-cup .stm,#flap .fl-dw .stm{stroke-dasharray:none}
+#flap .fl-cup svg *,#flap .fl-dw svg *{stroke-dasharray:none} /* full lines: no dash cut-off now that nothing draws in */
 #flap .fl-cup,#flap .fl-dw{opacity:0;transition:opacity .35s ease}
 #flap.deco .fl-cup,#flap.deco .fl-dw{opacity:1}
 #flap .fl-cup .fl-cn{transition:opacity .35s ease}
