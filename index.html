@@ -1085,6 +1085,10 @@ html.night .hero-sk2 svg *{stroke:#cfc5b6}
     requestAnimationFrame(function(){setTimeout(function(){el.classList.add('on');},400);});});
 })();
 </script>
+<style>
+/* Hero: name sits on the left; the rest stays centred */
+@media (min-width:900px){h1.sheen-text{text-align:left!important;align-self:flex-start!important;margin-left:0!important;margin-right:auto!important}}
+</style>
 
 <script>
 /* Sun/moon toggle, placed at the right end of the top nav (or top-right if a page has no nav). */
