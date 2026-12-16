@@ -224,6 +224,14 @@ html.intro body>*:not(#flap),html.intro body>*:not(#flap) *{animation-play-state
 #flap:before,#flap:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
 #flap:before{opacity:.4;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 #flap:after{background:radial-gradient(ellipse 38% 46% at 3% 6%,rgba(231,183,154,.38),transparent 70%),radial-gradient(ellipse 34% 40% at 97% 5%,rgba(237,217,180,.45),transparent 70%),radial-gradient(ellipse 38% 44% at 98% 96%,rgba(201,210,174,.45),transparent 70%),radial-gradient(ellipse 30% 34% at 2% 97%,rgba(221,191,164,.32),transparent 70%)}
+/* more desk sketches: polaroid camera and desk lamp, drawn in with the coffee cup */
+#flap .fl-dw{position:absolute;z-index:2;pointer-events:none}
+#flap .fl-dw svg *{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+#flap.deco .fl-dw svg *{animation:fl-draw 1.6s ease forwards}
+#flap .fl-sk svg .cp{stroke-width:5;opacity:.45}
+#flap .fl-sk svg .cp.terr{stroke:#E7B79A}#flap .fl-sk svg .cp.sand{stroke:#EDD9B4}
+#flap.out .fl-dw{transition:opacity .4s ease;opacity:0}
+@media (max-width:640px){#flap .fl-dw{display:none}}
 /* Heading ink-in */
 .ink-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ink-ch{display:inline-block;white-space:pre;opacity:0;filter:blur(5px);transform:translateY(.3em);color:#D97757;
@@ -962,6 +970,8 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
       '<span class="fl-dd wide" style="left:calc(var(--t) * -2.2);top:calc(var(--t) * -2.6);transform:rotate(-6deg)">hi there!<svg width="56" height="34" viewBox="0 0 56 34" style="margin:2px 0 0 calc(var(--t) * 1.2)"><path d="M3 5C18 3 34 12 42 28" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round"/><path d="M34 25L43 30L45 20" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg></span>'+
       '<span class="fl-dd" style="left:calc(var(--t) * 1.2);top:calc(var(--t) * -2.9);font-size:calc(var(--t) * .5);color:#A8B58C">✦</span>'+
       '<span class="fl-dd" style="left:calc(var(--t) * 1.75);top:calc(var(--t) * -2.35);font-size:calc(var(--t) * .3);color:#D9A07E">✦</span>'+
+      '<span class="fl-sk fl-dw" aria-hidden="true" style="left:calc(var(--t) * -2.05);top:min(calc(var(--t) * 2.5),calc(50vh - 66px - var(--t) * 1.36));width:calc(var(--t) * 1.7);transform:rotate(-4deg)"><svg viewBox="0 0 120 96"><path class="cp terr" d="M26 40H94M26 56H94" style="--l:140;animation-delay:.9s"/><rect x="18" y="28" width="84" height="56" rx="8" style="--l:300"/><path d="M18 44H102M30 28V20H52V28" style="--l:150;animation-delay:.3s"/><circle cx="60" cy="62" r="15" style="--l:100;animation-delay:.5s"/><circle cx="60" cy="62" r="7" style="--l:50;animation-delay:.7s"/><rect x="80" y="34" width="12" height="6" rx="1" style="--l:40;animation-delay:.8s"/><path class="ht" d="M30 88H90" style="--l:60;animation-delay:1s"/></svg></span>'+
+      '<span class="fl-sk fl-dw" aria-hidden="true" style="left:max(calc(-50vw + 24px),calc(var(--t) * -6.9));top:max(calc(-50vh + 54px),calc(var(--t) * -4.75));width:calc(var(--t) * 1.6)"><svg viewBox="0 0 120 96"><path class="cp sand" d="M66 44L96 80" style="--l:60;animation-delay:1s"/><path d="M30 88H70M50 88V78M50 78L34 50L58 30" style="--l:200;animation-delay:.2s"/><path d="M56 24L80 40L66 52L46 36Z" style="--l:120;animation-delay:.6s"/><path class="ht" d="M66 52L80 72M74 46L94 62" style="--l:60;animation-delay:1s;stroke-dasharray:3 4"/></svg></span>'+
       '<span class="fl-sk fl-cup" aria-hidden="true"><svg viewBox="0 0 120 96"><path d="M34 40H80V72C80 80 74 86 66 86H48C40 86 34 80 34 72Z" style="--l:200"/><path d="M80 48H88C94 48 94 64 88 64H80" style="--l:60;animation-delay:.4s"/><g class="stw"><path d="M48 32C44 26 52 22 48 14" class="ht stm" style="--l:30;animation-delay:.7s"/><path d="M58 32C54 26 62 22 58 14" class="ht stm" style="--l:30;animation-delay:.8s"/><path d="M68 32C64 26 72 22 68 14" class="ht stm" style="--l:30;animation-delay:.9s"/></g><path d="M28 90H90" style="--l:70;animation-delay:.9s"/></svg><span class="fl-cn">fuel</span></span>'+
       '<span class="fl-dd wide" style="left:calc(var(--t) * 2.2);top:calc(var(--t) * 2.35);transform:rotate(-4deg)">tap a photo<br>to jump in ↙</span>'+
     '</div>'+
