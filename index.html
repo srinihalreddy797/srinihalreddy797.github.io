@@ -988,13 +988,15 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
     var R=Math.max(55,Math.min(VW,VH)*.1),cx=.166*VW,cy=.5*VH,B=[cx,cy+R];
     var D=[.29*VW,.776*VH],E=[.79*VW,.274*VH],F=[VW+w,.19*VH];
     var ux=E[0]-.344*VW,uy=E[1]-.763*VH,ul=Math.hypot(ux,uy);ux/=ul;uy/=ul;                 /* climb direction from his line */
+    /* points on the loop circle: angle 0 = right side, going up and over the top to the left, as he drew it */
+    function pt(f){return [cx+R*Math.cos(f),cy-R*Math.sin(f)];}function tg(f){return [-Math.sin(f),-Math.cos(f)];}
+    function arc(f1,f2){var k=4/3*Math.tan((f2-f1)/4)*R,a=pt(f1),b=pt(f2),t1=tg(f1),t2=tg(f2);return [a,[a[0]+k*t1[0],a[1]+k*t1[1]],[b[0]-k*t2[0],b[1]-k*t2[1]],b];}
+    var Q=Math.PI/2,X=pt(1.25*Math.PI),xd=[Math.SQRT1_2,Math.SQRT1_2];
     var segs=[
-      [[-w*1.1,.63*VH],[.04*VW,.635*VH],[cx-1.4*R,cy+R],B],                                    /* entry */
-      [B,[cx+K*R,cy+R],[cx+R,cy+K*R],[cx+R,cy]],[[cx+R,cy],[cx+R,cy-K*R],[cx+K*R,cy-R],[cx,cy-R]],  /* loop */
-      [[cx,cy-R],[cx-K*R,cy-R],[cx-R,cy-K*R],[cx-R,cy]],[[cx-R,cy],[cx-R,cy+K*R],[cx-K*R,cy+R],B],
-      [B,[B[0]+.06*VW,B[1]],[D[0]-.07*VW,D[1]],D],                                                /* dip */
-      [D,[D[0]+.06*VW,D[1]],[D[0]+.06*VW+ux*.05*VW,D[1]+uy*.05*VW],[D[0]+.06*VW+ux*.12*VW,D[1]+uy*.12*VW]], /* turn into the climb */
-      [[D[0]+.06*VW+ux*.12*VW,D[1]+uy*.12*VW],[E[0]-ux*.2*VW,E[1]-uy*.2*VW],[E[0]-ux*.08*VW,E[1]-uy*.08*VW],E],   /* straight climb */
+      [[-w*1.1,.63*VH],[.07*VW,.64*VH],[cx+R,cy+1.1*R],pt(0)],                                     /* glide in, rising into the right side of the loop */
+      arc(0,Q),arc(Q,2*Q),arc(2*Q,2.5*Q),                                                            /* up, over the top, down the left side: a clean three-quarter loop */
+      [X,[X[0]+xd[0]*.09*VW,X[1]+xd[1]*.09*VW],[D[0]-.085*VW,D[1]],D],                              /* straight on down into the dip, crossing the way in */
+      [D,[D[0]+.07*VW,D[1]],[E[0]-ux*.36*Math.hypot(E[0]-D[0],E[1]-D[1]),E[1]-uy*.36*Math.hypot(E[0]-D[0],E[1]-D[1])],E],  /* one sweep up into the straight climb */
       [E,[E[0]+ux*.08*VW,E[1]+uy*.08*VW],[F[0]-.18*VW,F[1]],F]];                                 /* level off and leave */
     function bz(s,t){var m=1-t;return [m*m*m*s[0][0]+3*m*m*t*s[1][0]+3*m*t*t*s[2][0]+t*t*t*s[3][0],m*m*m*s[0][1]+3*m*m*t*s[1][1]+3*m*t*t*s[2][1]+t*t*t*s[3][1]];}
     var S=[];segs.forEach(function(sg,i){for(var j=(i?1:0);j<=24;j++)S.push(bz(sg,j/24));});
