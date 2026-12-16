@@ -1095,6 +1095,14 @@ html.night .hero-sk2 svg *{stroke:#cfc5b6}
 /* full-bleed hero washes: undo the zoom on viewport units so they still span the screen exactly */
 @media (min-width:1360px){body>div[style*="max-width:1184px"] .wash,body>div[style*="max-width:1184px"] .wash2{left:calc(50% - 50vw / var(--z))!important;width:calc(100vw / var(--z))!important}}
 </style>
+<style>
+/* Hero art spans the full screen width (no boxed panel with empty strips either side) */
+header .flow-art{left:calc(50% - 50vw / var(--z,1))!important;right:auto!important;width:calc(100vw / var(--z,1))!important}
+</style>
+<script>
+/* Hero paper grain covers the whole width, so there is no darker boxed panel with pale strips either side */
+[].forEach.call(document.querySelectorAll('header .wash rect,header .wash2 rect'),function(r){r.setAttribute('x','-700');r.setAttribute('y','-500');r.setAttribute('width','2600');r.setAttribute('height','1900');});
+</script>
 
 <script>
 /* Sun/moon toggle, placed at the right end of the top nav (or top-right if a page has no nav). */
