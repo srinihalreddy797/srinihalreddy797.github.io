@@ -232,6 +232,14 @@ html.intro body>*:not(#flap),html.intro body>*:not(#flap) *{animation-play-state
 #flap .fl-sk svg .cp.terr{stroke:#E7B79A}#flap .fl-sk svg .cp.sand{stroke:#EDD9B4}
 #flap.out .fl-dw{transition:opacity .4s ease;opacity:0}
 @media (max-width:640px){#flap .fl-dw{display:none}}
+/* sketches appear at once, fully drawn, with the polaroids (no stroke-by-stroke drawing) */
+#flap .fl-cup svg *,#flap .fl-dw svg *{stroke-dashoffset:0!important;animation:none!important}
+#flap .fl-cup .stm,#flap .fl-dw .stm{stroke-dasharray:none}
+#flap .fl-cup,#flap .fl-dw{opacity:0;transition:opacity .35s ease}
+#flap.deco .fl-cup,#flap.deco .fl-dw{opacity:1}
+#flap .fl-cup .fl-cn{transition:opacity .35s ease}
+#flap.deco .fl-cup.steaming .stm{stroke-dasharray:6 5;animation:fl-steam 1.6s linear infinite!important}
+#flap.deco .fl-cup.steaming .stw{animation:fl-sway 3s ease-in-out infinite alternate!important}
 /* Heading ink-in */
 .ink-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ink-ch{display:inline-block;white-space:pre;opacity:0;filter:blur(5px);transform:translateY(.3em);color:#D97757;
@@ -1000,7 +1008,7 @@ h1.sheen-text.sig-write { padding: .45em .5em .3em .5em !important; margin: -.45
   (function(){var P=['#D9A07E','#E6CFA6','#B7C29A','#CDA58A','#E8D9BE','#C9B79C','#A8B58C','#DDB892','#BFA58A'];
     for(var i=P.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=P[i];P[i]=P[j];P[j]=x;}
     pols.forEach(function(p,i){p.querySelector('.ph').style.background=P[i];});})();
-  function showPols(){pols.forEach(function(p,i){setTimeout(function(){p.classList.add('in');},i*180);});setTimeout(function(){o.classList.add('deco');},650);setTimeout(function(){var c=o.querySelector('.fl-cup');if(c)c.classList.add('steaming');},2600);setTimeout(fly,300);}
+  function showPols(){pols.forEach(function(p,i){setTimeout(function(){p.classList.add('in');},i*180);});setTimeout(function(){o.classList.add('deco');},650);setTimeout(function(){var c=o.querySelector('.fl-cup');if(c)c.classList.add('steaming');},700);setTimeout(fly,300);}
   /* the paper plane: enters off-screen left, crosses the screen behind the name, leaves off-screen right, a new curved path each pass */
   var plane=o.querySelector('.fl-plane'),pass=0,anim=null;
   /* Srinihal's hand-drawn route, rebuilt from clean geometry: a smooth entry from off-screen left, a perfectly
