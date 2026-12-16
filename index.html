@@ -1115,6 +1115,11 @@ header .flow-art{top:0!important;bottom:auto!important;height:100%!important}
 /* keep the notebook and plant level with the buttons now that the hero content is vertically centred */
 body>div[style*="max-width:1184px"]>header .hero-sk2{bottom:calc(50% - 232px)}
 </style>
+<style>
+/* Watercolour continues up behind the navigation band (no white strip above the hero) */
+header .wash,header .wash2,header .flow-art{top:calc(-80px / var(--z,1))!important;height:calc(100% + 80px / var(--z,1))!important}
+body>div[style*="max-width:1184px"]>nav{position:relative;z-index:5}
+</style>
 
 <script>
 /* Sun/moon toggle, placed at the right end of the top nav (or top-right if a page has no nav). */
