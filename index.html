@@ -1234,6 +1234,21 @@ html.night .cap-links a.cur:after{background:#E39A80}
   wrap.appendChild(row);wrap.appendChild(nb);holder.style.display='none';holder.setAttribute('aria-hidden','true');sec.insertBefore(wrap,holder);
 })();
 </script>
+<style>
+.shf-intro{margin-top:14px}
+.shf-intro h3{margin:0;font:400 clamp(32px,3vw,44px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.01em;color:#141413}
+.shf-intro p{margin:16px 0 0;max-width:300px;font-size:15px;line-height:1.7;color:#5c5b56}
+</style>
+<script>
+/* Skills: heading and a short line beside the shelf */
+(function(){
+  var sec=document.getElementById('skills');if(!sec||!sec.querySelector('.shf'))return;
+  var lab=sec.querySelector('h2');if(!lab)return;
+  var box=document.createElement('div');box.className='shf-intro';
+  box.innerHTML='<h3>The skills shelf</h3><p>Seven notebooks, one for each part of my stack. Pick a spine to open it.</p>';
+  var col=document.createElement('div');lab.parentNode.insertBefore(col,lab);col.appendChild(lab);col.appendChild(box);
+})();
+</script>
 
 </body>
 </html>
