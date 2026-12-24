@@ -1342,5 +1342,49 @@ section#work h2.hd3::after{display:none!important}
 })();
 </script>
 
+<style>
+/* ---------- Seasonal: time-of-day greeting + winter snow (1 Dec - 6 Jan) ---------- */
+.gr-note{position:relative;z-index:3;display:inline-block;grid-column:1;margin:0 0 -18px 4px;font:500 24px/1 Caveat,'Segoe Print',cursive;color:#B5573A;transform:rotate(-3deg);white-space:nowrap;pointer-events:none;opacity:0;animation:grIn .8s ease 1.2s forwards}
+.gr-note svg{width:18px;height:18px;vertical-align:-2px;margin-right:6px;overflow:visible}
+.gr-note svg *{fill:none;stroke:#C98A6B;stroke-width:1.6;stroke-linecap:round}
+@keyframes grIn{from{opacity:0;transform:rotate(-3deg) translateY(6px)}to{opacity:1;transform:rotate(-3deg)}}
+.snow-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.snow-cap{position:absolute;left:-6px;top:-13px;width:calc(100% + 12px);height:24px;pointer-events:none;z-index:4;overflow:visible}
+.snow-cap path{fill:#fff;stroke:#c9d3dd;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.snow-man{position:absolute;pointer-events:none;z-index:5;overflow:visible}
+.snow-man *{stroke:#4a4642;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@media (max-width:640px){.gr-note{font-size:20px;margin:0 auto -10px}}
+@media (prefers-reduced-motion:reduce){.gr-note{animation:none;opacity:1}}
+</style>
+<script>
+(function(){
+  var hd=document.querySelector('body>div>header'),h1=hd&&hd.querySelector('h1');if(!hd||!h1)return;
+  /* greeting by the visitor's local time */
+  var h=new Date().getHours(),msg=h>=5&&h<12?'Good morning':h<17&&h>=12?'Good afternoon':h>=17&&h<22?'Good evening':'Up late, night owl?';
+    var n=document.createElement('span');n.className='gr-note';n.setAttribute('aria-hidden','true');
+  n.innerHTML='<svg viewBox="0 0 20 20"><path d="M10 1V19M1 10H19M3.6 3.6L16.4 16.4M16.4 3.6L3.6 16.4"/></svg>';n.appendChild(document.createTextNode(msg));hd.insertBefore(n,h1);
+  /* winter only: 1 Dec - 6 Jan */
+  var d=new Date(),m=d.getMonth(),dd=d.getDate();if(!(m===11||(m===0&&dd<=6)))return;
+  var CAP='<svg class="snow-cap" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 16Q2 6 14 7Q30 2 52 6Q70 1 92 5Q118 0 140 5Q160 2 182 6Q206 0 228 5Q250 2 270 6Q298 4 298 15Q298 20 290 19Q288 23 282 19Q262 16 246 18Q240 24 234 18Q200 15 170 18Q150 16 128 18Q122 23 116 18Q80 15 50 18Q30 16 14 19Q4 21 2 16Z"/></svg>';
+  function cap(el){if(!el)return;if(getComputedStyle(el).position==='static')el.style.position='relative';el.insertAdjacentHTML('beforeend',CAP);}
+  var pol=document.querySelector('.hx-pol');cap(pol);
+  var plank=document.querySelector('.shf-plank');if(plank){plank.insertAdjacentHTML('beforeend',CAP);var c=plank.lastChild;c.style.top='-12px';}
+  var capIn=document.querySelector('.cap-in');if(capIn){capIn.style.overflow='visible';cap(capIn);var cc=capIn.lastChild;cc.style.left='26px';cc.style.width='calc(100% - 52px)';cc.style.top='-11px';}
+  /* little pencil snowman sitting on the polaroid */
+  if(pol)pol.insertAdjacentHTML('beforeend','<svg class="snow-man" viewBox="0 0 44 52" style="left:12px;top:-60px;width:52px" aria-hidden="true"><circle cx="22" cy="36" r="13" fill="#fff"/><circle cx="22" cy="17" r="9" fill="#fff"/><path d="M8 32L1 26M36 32L43 25" fill="none"/><path d="M15 9H29M17 9V3H27V9" fill="#3d3a36"/><path d="M22 18L28 19.5" stroke="#C98A6B" stroke-width="2.4"/><circle cx="19" cy="15" r=".9" fill="#3d3a36"/><circle cx="25" cy="15" r=".9" fill="#3d3a36"/><path d="M14 25Q22 30 30 25" stroke="#C98A6B" stroke-width="3" opacity=".7" fill="none"/></svg>');
+  /* gentle snowfall over the hero, started after the entrance animations settle */
+  var cv=document.createElement('canvas');cv.className='snow-cv';cv.setAttribute('aria-hidden','true');hd.insertBefore(cv,hd.firstChild);
+  var ctx=cv.getContext('2d'),W=0,H=0,dpr=1,fl=[],on=true,still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:1.6+Math.random()*2.8,s:.25+Math.random()*.6,w:Math.random()*6.28,a:.55+Math.random()*.4};}
+  function draw(){ctx.clearRect(0,0,W,H);for(var i=0;i<fl.length;i++){var f=fl[i];ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(250,252,255,'+f.a+')';ctx.fill();ctx.lineWidth=.9;ctx.strokeStyle='rgba(120,140,160,'+(f.a*.7)+')';ctx.stroke();}}
+  function step(){if(!on)return;for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+6){fl[i]=mk(-6);}}draw();requestAnimationFrame(step);}
+  function start(){size();var count=Math.round(Math.min(70,W/20));for(var i=0;i<count;i++)fl.push(mk());if(still){draw();return;}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(step);}else if(!v)on=false;}).observe(hd);
+    requestAnimationFrame(step);}
+  window.addEventListener('resize',function(){var ow=W;size();if(still)draw();});
+  setTimeout(start,2600);
+})();
+</script>
 </body>
 </html>
