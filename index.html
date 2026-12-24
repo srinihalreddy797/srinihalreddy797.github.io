@@ -1386,5 +1386,55 @@ section#work h2.hd3::after{display:none!important}
   setTimeout(start,2600);
 })();
 </script>
+<style>
+/* ---------- Football: kick the pencil ball into the goal at the foot of the hero ---------- */
+.fb{position:absolute;left:0;right:0;bottom:6px;height:64px;z-index:3;pointer-events:none}
+.fb svg{display:block;overflow:visible}.fb-ball svg{width:100%;height:100%}
+.fb svg *{stroke:#4a4642;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
+.fb-line{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(74,70,66,.35) 12%,rgba(74,70,66,.35) 88%,transparent)}
+.fb .fb-goal{position:absolute;left:auto;right:0;bottom:0;width:104px;height:60px}
+.fb-goal .net{opacity:.4;stroke-width:.9;transform-origin:50% 100%}
+.fb-ball{position:absolute;left:0;bottom:0;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.fb-ball:before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.fb-ball:focus-visible{outline:2px solid #B5573A;outline-offset:4px}
+.fb-ball svg .bg{fill:#FFFCF5}.fb-ball svg .pt{fill:#4a4642}
+.fb-say{position:absolute;bottom:40px;font:500 22px/1 Caveat,'Segoe Print',cursive;color:#B5573A;white-space:nowrap;opacity:0;transition:opacity .35s ease}
+.fb-say.on{opacity:1}
+.fb-hint{bottom:7px}
+.fb-goalmsg{right:114px;bottom:26px;font-size:30px;transform:rotate(-5deg)}
+@media (max-width:899px){.fb{position:relative;margin-top:44px;width:100%;bottom:0}.fb .fb-goal{width:84px;height:50px}.fb-goalmsg{right:92px}}
+</style>
+<script>
+(function(){
+  var hd=document.querySelector('body>div>header');if(!hd)return;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var f=document.createElement('div');f.className='fb';
+  f.innerHTML='<div class="fb-line"></div>'
+   +'<svg class="fb-goal" viewBox="0 0 104 60" aria-hidden="true"><g class="net"><path d="M8 6L22 18V59M96 6L90 18V59M22 18H90M22 28H90M22 38H90M22 48H90M34 18V59M46 18V59M58 18V59M70 18V59M80 18V59"/></g><path d="M8 59V6H96V59" style="stroke-width:2.2"/></svg>'
+   +'<span class="fb-say fb-hint" aria-hidden="true">kick me!</span><span class="fb-say fb-goalmsg" role="status"></span>'
+   +'<button type="button" class="fb-ball" aria-label="Kick the football into the goal"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="bg" cx="16" cy="16" r="14.6"/><path class="pt" d="M16 10.4L21.4 14.3L19.3 20.6H12.7L10.6 14.3Z"/><path d="M16 10.4V4.6M21.4 14.3L27 12.4M19.3 20.6L22.8 25.6M12.7 20.6L9.2 25.6M10.6 14.3L5 12.4"/><path class="pt" d="M12.6 2.2L16 4.6L19.4 2.2ZM29.9 11.2L27 12.4L30.2 17ZM25.6 26.4L22.8 25.6L20.6 29.6ZM6.4 26.4L9.2 25.6L11.4 29.6ZM2.1 11.2L5 12.4L1.8 17Z"/></svg></button>';
+  hd.appendChild(f);
+  var ball=f.querySelector('.fb-ball'),art=ball.firstChild,hint=f.querySelector('.fb-hint'),msg=f.querySelector('.fb-goalmsg'),net=f.querySelector('.net'),goal=f.querySelector('.fb-goal'),busy=true,t=0;
+  function rest(){return Math.round(f.offsetWidth*(f.offsetWidth<560?.3:.42));}
+  function goalX(){return f.offsetWidth-(f.offsetWidth<560?84:104)*.5-16;}
+  function put(x){ball.style.transform='translateX('+x+'px)';}
+  function ready(){busy=false;hint.style.left=(rest()+42)+'px';hint.classList.add('on');}
+  function rollIn(){var x=rest();if(still||!ball.animate){put(x);ready();return;}
+    put(x);ball.style.opacity=1;art.animate([{transform:'rotate(-540deg)'},{transform:'none'}],{duration:1700,easing:'cubic-bezier(.15,.7,.3,1)'});
+    ball.animate([{transform:'translateX(-60px)',opacity:0},{opacity:1,offset:.15},{transform:'translateX('+x+'px)',opacity:1}],{duration:1700,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=ready;}
+  function scored(){msg.textContent='Goal!';msg.classList.add('on');
+    if(!still&&net.animate)net.animate([{transform:'none'},{transform:'skewX(-7deg) scaleX(1.05)'},{transform:'skewX(4deg)'},{transform:'none'}],{duration:620,easing:'ease-out'});
+    clearTimeout(t);t=setTimeout(function(){msg.classList.remove('on');msg.textContent='';ball.style.opacity=0;setTimeout(rollIn,450);},2000);}
+  ball.addEventListener('click',function(){if(busy)return;busy=true;hint.classList.remove('on');
+    var a=rest(),b=goalX();if(still||!ball.animate){put(b);scored();return;}
+    var up=Math.min(58,(b-a)*.16),k=[],n=24;for(var i=0;i<=n;i++){var p=i/n;k.push({transform:'translate('+(a+(b-a)*p)+'px,'+(-4*up*p*(1-p))+'px)'});}
+    put(b);art.animate([{transform:'none'},{transform:'rotate(900deg)'}],{duration:820,easing:'linear'});
+    ball.animate(k,{duration:820,easing:'cubic-bezier(.3,.55,.6,1)'}).onfinish=scored;});
+  window.addEventListener('resize',function(){if(!busy){put(rest());hint.style.left=(rest()+42)+'px';}});
+  /* wait until the hero is actually on screen and its entrance has settled */
+  ball.style.opacity=0;
+  (function wait(){if(document.documentElement.classList.contains('intro'))setTimeout(wait,500);else setTimeout(function(){ball.style.opacity=1;rollIn();},3200);})();
+})();
+</script>
 </body>
 </html>
